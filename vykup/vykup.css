@@ -168,3 +168,9 @@ details p{padding:0 10px 24px 0}
   #cities{left:0;right:auto;top:100%}
   .bar .menu{margin-left:6px;margin-right:-8px}
 }
+
+#draft .note a{color:var(--ice);text-decoration:underline}
+#draft .actions{margin-top:20px;align-items:stretch}
+#draft button:disabled{opacity:.6;cursor:wait}
+#status{color:#ffd4aa}
+@media(max-width:480px){#draft .actions{display:grid;grid-template-columns:1fr}}

@@ -1,6 +1,9 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const form = $('#estimate');
+const openedAt = Date.now();
+const sendButton = $('#send');
+let submission;
 const draft = $('#draft');
 const fields = $('#fields');
 const menu = $('.menu');
@@ -62,6 +65,10 @@ const phone = form.elements.phone;
 phone.oninput = () => phone.setCustomValidity('');
 function prepare() {
   const f = new FormData(form);
+  submission = Object.fromEntries(f);
+  submission.t = String(openedAt);
+  submission.year = String(Number(submission.year));
+  submission.km = String(Number(submission.km));
   const text = [
     'TUR ВЫКУП · ' + (f.get('city') === 'other' ? f.get('locality').trim() : $('[data-region]').textContent),
     f.get('car').trim() + ', ' + f.get('year') + ' г.',
@@ -74,6 +81,7 @@ function prepare() {
 }
 form.onsubmit = e => {
   e.preventDefault();
+  if (fields.hidden) return;
   if (!/^(?:[78])?\d{10}$/.test(phone.value.replace(/[+ ()-]/g, ''))) {
     phone.setCustomValidity('Введите номер из 10 цифр или 11 цифр с 7 или 8 в начале.');
     phone.reportValidity();
@@ -91,14 +99,45 @@ $('#edit').onclick = () => {
   draft.hidden = true;
   form.elements.car.focus();
 };
-$('#copy').onclick = async () => {
+sendButton.onclick = async () => {
+  if (sendButton.disabled || draft.hidden || !submission) return;
+  const status = $('#status');
+  const lock = busy => {
+    sendButton.disabled = $('#edit').disabled = picker.disabled = busy;
+    draft.setAttribute('aria-busy', String(busy));
+  };
+  if (Date.now() - openedAt < 3000) {
+    status.textContent = 'Проверьте данные и повторите отправку через несколько секунд.';
+    return;
+  }
+  openCities(false);
+  lock(true);
+  status.textContent = 'Отправляем…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 16000);
   try {
-    await navigator.clipboard.writeText($('#summary').textContent);
-    $('#status').textContent = 'Скопировано. Теперь вставьте текст в Telegram.';
+    const response = await fetch('https://zayavka.tur-laser.ru/sayt/vykup', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      credentials: 'omit', signal: controller.signal, body: JSON.stringify(submission)
+    });
+    if (response.status === 429) {
+      status.textContent = 'Слишком много заявок. Попробуйте позже или позвоните нам.';
+      return;
+    }
+    if (response.status === 400) {
+      status.textContent = 'Проверьте данные. Если страница открыта давно, обновите её.';
+      return;
+    }
+    if (!response.ok || (await response.json()).ok !== true) throw new Error();
+    submission = null;
+    draft.hidden = true;
+    $('#received').hidden = false;
+    $('#received').focus();
   } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren($('#summary'));
-    $('#status').textContent = 'Текст выделен. Выберите «Скопировать».';
+    status.textContent = 'Не удалось подтвердить доставку. Данные сохранены в форме. Позвоните нам или повторите попытку.';
+  } finally {
+    clearTimeout(timer);
+    lock(false);
   }
 };
 const gallery = [...document.querySelectorAll('.gallery button')];

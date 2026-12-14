@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#061226">
   <link rel="icon" href="auto.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=20">
-  <link rel="stylesheet" href="vykup.css?v=5">
-  <script defer src="vykup.js?v=3"></script>
+  <link rel="stylesheet" href="vykup.css?v=6">
+  <script defer src="vykup.js?v=4"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
@@ -70,6 +70,7 @@
     <form method="dialog" id="estimate" autocomplete="off">
       <fieldset id="fields">
         <legend class="sr">Данные автомобиля</legend>
+        <input type="text" name="site" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
         <div class="inputs">
           <div class="wide location">
             <p id="where">Где находится автомобиль?</p>
@@ -88,16 +89,24 @@
           <label class="wide">Телефон<input type="tel" inputmode="tel" name="phone" maxlength="20" placeholder="+7 (___) ___-__-__" required></label>
         </div>
         <div class="submit-row">
-          <p class="note">Сначала проверьте текст заявки. Затем отправьте его вместе с фотографиями в Telegram.</p>
+          <p class="note">Перед отправкой вы сможете проверить данные. Фотографии можно прислать отдельно.</p>
           <button type="submit" class="primary" disabled>Подготовить заявку <svg><use href="#arrow"/></svg></button>
         </div>
       </fieldset>
       <div hidden id="draft" tabindex="-1">
         <h3>Заявка на оценку</h3>
         <p id="summary"></p>
-        <p class="note">Сообщение ещё не отправлено. Скопируйте текст и вставьте его в чат. Фотографии можно приложить там же.</p>
-        <div class="actions"><button type="button" class="primary" id="copy">Скопировать</button><a class="secondary" href="https://t.me/+79502547086" target="_blank" rel="noopener noreferrer"><svg><use href="#tg"/></svg>В Telegram</a></div>
-        <div role="status" id="status"></div><button type="button" id="edit" class="text-link">Изменить данные</button>
+        <p class="note">Проверьте данные. По кнопке «Отправить заявку» они поступят в рабочий чат TUR ВЫКУП в Telegram для оценки авто и обратного звонка. <a href="../policy/" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+        <div class="actions">
+          <button type="button" class="primary" id="send">Отправить заявку <svg><use href="#arrow"/></svg></button>
+          <button type="button" class="secondary" id="edit">Изменить данные</button>
+        </div>
+        <div role="status" id="status"></div>
+      </div>
+      <div hidden id="received" tabindex="-1" role="status">
+        <h3>Заявка на оценку принята</h3>
+        <p class="note">Мы свяжемся с вами по указанному телефону.</p>
+        <a class="text-link" href="https://t.me/+79502547086" target="_blank" rel="noopener noreferrer"><svg><use href="#tg"/></svg>Отправить фото в Telegram</a>
       </div>
     </form>
   </section>
