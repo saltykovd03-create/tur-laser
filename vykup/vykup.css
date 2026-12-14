@@ -1,10 +1,11 @@
-html{scroll-padding-top:18px;color-scheme:dark}
+html{color-scheme:dark}
 body{--ice:#83d6ff;--light:#b5c5d9;color:#fff;font:400 18px/1.45 var(--body)}
 [hidden]{display:none!important}
 .frame{width:min(1200px,88%);margin:auto}
 .sr,.toggle input{position:absolute;width:1px;height:1px;opacity:0}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bar{position:relative;z-index:5;border-bottom:1px solid var(--l10);background:#061226}
+@media(min-width:651px){.bar{position:sticky;top:0}}
 .bar-inner,nav,.actions,.primary,.secondary,.text-link,.place,.strip,.bottom{display:flex;align-items:center}
 .bar-inner{justify-content:space-between;gap:22px}
 nav{font-weight:550;gap:clamp(18px,2.1vw,38px);font-size:17px}
