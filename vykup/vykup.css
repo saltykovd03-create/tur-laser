@@ -2,7 +2,7 @@ html{color-scheme:dark}
 body{--ice:#83d6ff;--light:#b5c5d9;color:#fff;font:400 18px/1.45 var(--body)}
 [hidden]{display:none!important}
 .frame{width:min(1200px,88%);margin:auto}
-.sr,.toggle input{position:absolute;width:1px;height:1px;opacity:0}
+.sr{position:absolute;width:1px;height:1px;opacity:0}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .bar{position:relative;z-index:5;border-bottom:1px solid var(--l10);background:#061226}
 @media(min-width:651px){.bar{position:sticky;top:0}}
@@ -13,6 +13,7 @@ nav a,.bottom a,.offices a{transition:color .2s}
 nav a:hover,.bottom a:hover,.offices a:hover,.region a:hover,.text-link,.place svg,.block h2 span,.strip button{color:var(--ice)}
 .region{position:relative;display:grid;justify-items:end;gap:3px}
 .region>a{font:700 17px/1.3 var(--head);white-space:nowrap;letter-spacing:-.02em}
+[data-phone] span{font:600 16px var(--body);color:var(--ice);margin-right:5px}
 #city-button{display:flex;align-items:center;gap:5px;color:var(--ice);font-size:15px;line-height:1.3}
 #city-button svg{width:14px;height:14px}
 #cities{position:absolute;right:0;top:calc(100% + 10px);background:#10233d;border:1px solid var(--l10);border-radius:14px;overflow:hidden;box-shadow:0 12px 35px #0006}
@@ -27,7 +28,7 @@ nav a:hover,.bottom a:hover,.offices a:hover,.region a:hover,.text-link,.place s
 .place,.eyebrow{font:650 13px/1.3 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}
 .place{gap:9px}
 .place svg{width:18px}
-h1{font-size:clamp(48px,5.1vw,76px);letter-spacing:-.045em;line-height:1.025;font-weight:850;margin:22px 0}
+h1{font-size:clamp(39px,4.35vw,65px);letter-spacing:-.045em;line-height:1.025;font-weight:850;margin:22px 0}
 h1 span{color:var(--ice)}
 .pitch{font-size:clamp(20px,1.56vw,23px);line-height:1.45;max-width:min(36vw,455px);color:#d1dcec;text-wrap:pretty}
 .actions{gap:14px;margin-top:33px;flex-wrap:wrap}
@@ -52,47 +53,38 @@ h1 span{color:var(--ice)}
 .guide p:not(.eyebrow),details p{font-size:20px;line-height:1.5;color:var(--light);max-width:540px}
 .text-link{gap:10px;font-weight:600;margin-top:22px;width:fit-content}
 .questions{display:grid;grid-template-columns:.88fr 1.12fr;gap:6%}
-.estimate{max-width:920px;padding-block:68px}
-.estimate h2{margin-bottom:14px;text-wrap:balance}
-.hint,.submit-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.hint p{font-size:20px;color:var(--light)}
-.hint .text-link{white-space:nowrap;margin:0}
-form{margin-top:28px;padding-top:24px;border-top:1px solid var(--l15)}
+.estimate{max-width:1060px;padding-block:64px}
+.estimate h2{margin-bottom:14px}
+.hint{font-size:20px;color:var(--light);text-wrap:pretty}
+form{margin-top:24px}
 fieldset{min-width:0;border:0}
-.inputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 22px}
-.wide{grid-column:span 2}
-#where,.inputs label{font-size:16px;line-height:1.4;font-weight:550}
-.toggle{display:grid;grid-template-columns:1.55fr .9fr 1.22fr;padding:4px;background:#0a1c36;border:1px solid var(--l15);border-radius:13px;margin-top:6px}
-.toggle label{cursor:pointer;position:relative}
-.toggle span{display:flex;align-items:center;justify-content:center;height:42px;border-radius:9px;font-weight:600;font-size:16px;color:var(--light)}
-.toggle label:hover span{color:white}
-.toggle input:checked+span{background:#1b4468;color:#fff;box-shadow:inset 0 0 0 1px var(--a50)}
-.toggle input:focus-visible+span{outline:2px solid var(--ice)}
-.inputs small{font-weight:400;padding-left:4px;color:var(--muted)}
-.inputs input:not([type=radio]),textarea,select{display:block;border:1px solid var(--l15);border-radius:12px;padding:12px 14px;background:#0a1c36;color:#fff;width:100%;font:400 18px/1.35 var(--body);margin-top:6px;min-height:52px;resize:vertical}
-.inputs ::placeholder{color:#8e9db4}
-.submit-row{margin-top:26px}
-.submit-row .note{margin:0;max-width:415px;text-wrap:pretty}
-#draft{max-width:650px}
-@media(min-width:861px){
-  #location-field:not([hidden]) ~ label:has(select, [name=phone]){grid-column:span 1}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:14px;align-items:end}
+.inputs label{font-size:17px;font-weight:600;min-width:0}
+.inputs small{font-size:14px;font-weight:400;color:var(--light);margin-left:3px}
+.inputs input{display:block;width:100%;margin-top:7px;padding:0 14px;height:56px;font:400 18px var(--body);border:1px solid var(--l15);border-radius:12px;background:#0a1c36;color:white}
+.inputs input[type=tel]{font:550 16px var(--num)}
+.inputs input:focus{border-color:var(--ice)}
+.inputs ::placeholder{color:#92a4bc}
+.inputs input[aria-invalid=true]{border-color:#ffb584}
+.inputs .primary{height:56px}
+.note,#status,#phone-error{font-size:16px;line-height:1.4;color:var(--light);margin-top:14px}
+#status:empty,#phone-error:empty{display:none}
+#status,#phone-error{color:#ffd4aa}
+.note a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+#received{padding:24px;background:var(--bg-2);border:1px solid var(--l15);border-radius:16px}
+#received:focus{outline:none}
+@media(max-width:980px){
+  .inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .estimate{max-width:720px}
 }
-@media(max-width:860px){
-  .inputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .estimate{max-width:600px}
-  .hint,.submit-row{align-items:flex-start;flex-direction:column;gap:12px}
-  .hint p{font-size:18px}
-  .submit-row .primary{width:100%}
-  form{margin-top:20px;padding-top:20px}
+@media(max-width:650px){
+  .inputs{grid-template-columns:1fr}
+  .inputs .primary{margin-top:6px}
+  .inputs input,.inputs .primary{height:52px}
+  .hint{font-size:18px}
+  .note{font-size:15px}
+  [data-phone] span{font-size:14px;margin-right:2px}
 }
-@media(max-width:460px){
-  .toggle{grid-template-columns:1.5fr 1fr;gap:3px}
-  .toggle label:last-child{grid-column:span 2}
-  .toggle input:not(:checked)+span{background:var(--w03)}
-}
-.note,#status{font-size:16px;line-height:1.35;color:var(--light);margin-top:14px}
-#summary{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin-top:18px}
-#draft:focus{outline:none}
 .guide,.contacts{background:#0a1c36;border-block:1px solid var(--l08)}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:25px 20px;margin-top:36px}
 .gallery button{font:650 17px/1.2 var(--head);text-align:left}
@@ -140,7 +132,7 @@ details p{padding:0 10px 24px 0}
   .cover{display:flex;flex-direction:column}.offer{padding:0 0 38px;margin-top:-22px}.scene{position:relative;width:100%;height:auto}.scene img{width:100%;height:auto;object-fit:cover}
   .scene:after{background:linear-gradient(0deg,#061226,rgba(6,18,38,.34) 15%,transparent 40%),linear-gradient(180deg,#06122655,transparent 35%)}
   .place{font-size:12px;gap:7px;letter-spacing:.14em}.place svg{width:16px}
-  h1{font-size:clamp(36px,11vw,62px);margin:14px 0}.pitch{max-width:520px;font-size:19px}
+  h1{font-size:min(8.8vw,62px);margin:14px 0}.pitch{max-width:520px;font-size:19px}
   .actions{margin-top:24px;gap:10px}.primary,.secondary{height:52px;padding:0 19px;font-size:17px}
   .process ol{padding-block:6px;grid-template-columns:1fr}.process li,.process li+li{flex-direction:row;padding:22px 0;gap:18px;border:0}
   .process li+li{border-top:1px solid var(--l10)}.process p{max-width:none;margin-top:5px;font-size:17px}
@@ -156,7 +148,7 @@ details p{padding:0 10px 24px 0}
   .offer{margin-top:-14px}.offer .secondary svg{width:20px}
   .estimate{width:86%}
   .place{font-size:clamp(10px,2.85vw,12px);letter-spacing:.085em}
-  .inputs{gap:12px}.inputs textarea{min-height:78px}.toggle span{font-size:15px}
+  .inputs{gap:12px}
   .gallery{gap:18px 10px}.gallery i{margin-bottom:8px;border-radius:12px}
   summary{font-size:17px}.offices .actions{width:100%}
   .bottom{flex-direction:column;align-items:flex-start}
@@ -169,9 +161,9 @@ details p{padding:0 10px 24px 0}
   #cities{left:0;right:auto;top:100%}
   .bar .menu{margin-left:6px;margin-right:-8px}
 }
-
-#draft .note a{color:var(--ice);text-decoration:underline}
-#draft .actions{margin-top:20px;align-items:stretch}
-#draft button:disabled{opacity:.6;cursor:wait}
-#status{color:#ffd4aa}
-@media(max-width:480px){#draft .actions{display:grid;grid-template-columns:1fr}}
+@media(max-width:430px){
+  .bar .region{align-items:center}
+  #city-button{font-size:clamp(12px,3.55vw,15px)}
+  [data-phone] span{display:block;text-align:right;font-size:13px;margin:0}
+  .region>a{font-size:clamp(11px,3.45vw,15px)}
+}

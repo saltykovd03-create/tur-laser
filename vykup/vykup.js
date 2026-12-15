@@ -3,14 +3,13 @@ const $ = s => document.querySelector(s);
 const form = $('#estimate');
 const openedAt = Date.now();
 const sendButton = $('#send');
-let submission;
-const draft = $('#draft');
+let selectedCity = '';
 const fields = $('#fields');
 const menu = $('.menu');
 const cities = $('#cities');
 const picker = $('#city-button');
 const params = new URLSearchParams(location.search);
-const locality = form.elements.locality;
+
 function openMenu(open) {
   $('#links').classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
@@ -21,26 +20,15 @@ function openCities(open) {
 }
 function chooseCity(city) {
   const spb = city === 'spb';
-  const other = city === 'other';
+  selectedCity = city;
   $('[data-region]').textContent = cities.querySelector('[data-option="' + city + '"]').textContent;
-  $('#location-field').hidden = !other;
-  locality.disabled = !other;
-  locality.required = other;
   const car = $('#car-photo');
   car.src = spb ? 'spb.webp' : 'car.webp';
   car.alt = spb ? 'Серебристый седан у набережной Невы' : 'Серебристый седан у Москва-Сити';
   for (const btn of cities.children) btn.setAttribute('aria-pressed', String(btn.dataset.option === city));
-  form.elements.city.value = city;
   const url = new URL(location.href);
   url.searchParams.set('city', city);
   history.replaceState(null, '', url);
-  if (!draft.hidden) {
-    if (other) {
-      fields.hidden = false;
-      draft.hidden = true;
-      locality.focus();
-    } else prepare();
-  }
 }
 if ([...cities.children].some(btn => btn.dataset.option === params.get('city'))) chooseCity(params.get('city'));
 picker.onclick = () => {openMenu(false); openCities(cities.hidden);};
@@ -59,60 +47,71 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {openMenu(false); openCities(false);}
 });
-form.onchange = e => { if (e.target.name === 'city') chooseCity(e.target.value); };
-form.elements.year.max = new Date().getFullYear() + 1;
 const phone = form.elements.phone;
-phone.oninput = () => phone.setCustomValidity('');
-function prepare() {
-  const f = new FormData(form);
-  submission = Object.fromEntries(f);
-  submission.t = String(openedAt);
-  submission.year = String(Number(submission.year));
-  submission.km = String(Number(submission.km));
-  const text = [
-    'TUR ВЫКУП · ' + (f.get('city') === 'other' ? f.get('locality').trim() : $('[data-region]').textContent),
-    f.get('car').trim() + ', ' + f.get('year') + ' г.',
-    'Пробег — ' + Number(f.get('km')).toLocaleString('ru-RU') + ' км',
-    'Состояние — ' + f.get('condition'),
-    f.get('details').trim(), 'Телефон — ' + f.get('phone').trim()
-  ];
-  $('#summary').textContent = text.filter(Boolean).join('\n');
-  $('#status').textContent = '';
+const statusText = $('#status');
+const digits = s => s.replace(/\D/g, '');
+function phoneError(message) {
+  $('#phone-error').textContent = message;
+  phone.setAttribute('aria-invalid', String(Boolean(message)));
 }
-form.onsubmit = e => {
+function masked(n) {
+  if (!n) return '';
+  const groups = [n.slice(0,3), n.slice(3,6), n.slice(6,8), n.slice(8)];
+  return '+7 (' + groups[0] + (groups[1] ? ') ' + groups[1] : '') +
+    (groups[2] ? '-' + groups[2] : '') + (groups[3] ? '-' + groups[3] : '');
+}
+let lastPhone = '';
+phone.addEventListener('input', e => {
+  const value = phone.value;
+  const raw = digits(value);
+  let before = digits(value.slice(0, phone.selectionStart)).length;
+  const prefix = /^\s*\+/.test(value) || /^[78]/.test(raw);
+  const national = prefix ? raw.slice(1) : raw;
+  if (national.length > 10 || /[^\d\s()+–—-]/.test(value) || (value.trim().startsWith('+') && raw && !raw.startsWith('7'))) {
+    phone.value = lastPhone;
+    if (e.inputType !== 'insertText' || e.data?.length !== 1) {
+      phone.value = lastPhone = '';
+      phoneError('Проверьте номер. После +7 должно быть ровно 10 цифр.');
+    }
+    return;
+  }
+  phoneError('');
+  statusText.textContent = '';
+  lastPhone = national ? masked(national) : (raw && !e.inputType?.startsWith('delete') ? '+7 ' : '');
+  phone.value = lastPhone;
+  // При исправлении цифры в середине сохраняем позицию курсора.
+  before += prefix ? 0 : 1;
+  let pos = 0;
+  while (pos < lastPhone.length && before > 0) {
+    if (/\d/.test(lastPhone[pos])) before--;
+    pos++;
+  }
+  if (lastPhone && !national) pos = lastPhone.length;
+  phone.setSelectionRange(pos, pos);
+});
+form.onsubmit = async e => {
   e.preventDefault();
-  if (fields.hidden) return;
-  if (!/^(?:[78])?\d{10}$/.test(phone.value.replace(/[+ ()-]/g, ''))) {
-    phone.setCustomValidity('Введите номер из 10 цифр или 11 цифр с 7 или 8 в начале.');
-    phone.reportValidity();
+  if (fields.disabled || fields.hidden) return;
+  const number = digits(phone.value);
+  if (!/^7\d{10}$/.test(number)) {
+    phoneError('Введите 10 цифр после +7.');
+    phone.focus();
     return;
   }
-  chooseCity(form.elements.city.value);
-  prepare();
-  fields.hidden = true;
-  draft.hidden = false;
-  draft.focus();
-};
-form.querySelector('[type=submit]').disabled = false;
-$('#edit').onclick = () => {
-  fields.hidden = false;
-  draft.hidden = true;
-  form.elements.car.focus();
-};
-sendButton.onclick = async () => {
-  if (sendButton.disabled || draft.hidden || !submission) return;
-  const status = $('#status');
+  const submission = Object.fromEntries(new FormData(form));
+  submission.phone = '+' + number;
+  submission.t = String(openedAt);
+  if (selectedCity) submission.city = selectedCity;
   const lock = busy => {
-    sendButton.disabled = $('#edit').disabled = picker.disabled = busy;
-    draft.setAttribute('aria-busy', String(busy));
+    fields.disabled = picker.disabled = busy;
+    form.setAttribute('aria-busy', String(busy));
   };
-  if (Date.now() - openedAt < 3000) {
-    status.textContent = 'Проверьте данные и повторите отправку через несколько секунд.';
-    return;
-  }
   openCities(false);
   lock(true);
-  status.textContent = 'Отправляем…';
+  statusText.textContent = 'Отправляем…';
+  // При автозаполнении дожидаемся минимального времени формы на сервере.
+  const wait = openedAt + 3200 - Date.now();
+  if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 16000);
   try {
@@ -121,25 +120,28 @@ sendButton.onclick = async () => {
       credentials: 'omit', signal: controller.signal, body: JSON.stringify(submission)
     });
     if (response.status === 429) {
-      status.textContent = 'Слишком много заявок. Попробуйте позже или позвоните нам.';
+      statusText.textContent = 'Слишком много заявок. Попробуйте позже или позвоните нам.';
       return;
     }
     if (response.status === 400) {
-      status.textContent = 'Проверьте данные. Если страница открыта давно, обновите её.';
+      statusText.textContent = 'Проверьте данные. Если страница открыта давно, обновите её.';
       return;
     }
     if (!response.ok || (await response.json()).ok !== true) throw new Error();
-    submission = null;
-    draft.hidden = true;
+    fields.hidden = true;
+    form.reset();
+    lastPhone = '';
+    statusText.textContent = '';
     $('#received').hidden = false;
     $('#received').focus();
   } catch {
-    status.textContent = 'Не удалось подтвердить доставку. Данные сохранены в форме. Позвоните нам или повторите попытку.';
+    statusText.textContent = 'Не удалось подтвердить доставку. Данные сохранены в форме. Позвоните нам или повторите попытку.';
   } finally {
     clearTimeout(timer);
     lock(false);
   }
 };
+sendButton.disabled = false;
 const gallery = [...document.querySelectorAll('.gallery button')];
 const dialog = $('dialog');
 let selected = 0;
@@ -159,3 +161,15 @@ dialog.onkeydown = e => {
   if (e.key === 'ArrowLeft') showPhoto(selected - 1);
   if (e.key === 'ArrowRight') showPhoto(selected + 1);
 };
+
+let touchStart;
+dialog.addEventListener('touchstart', e => {
+  touchStart = e.touches.length === 1 ? e.touches[0] : null;
+}, {passive:true});
+dialog.addEventListener('touchend', e => {
+  if (!touchStart) return;
+  const dx = e.changedTouches[0].clientX - touchStart.clientX;
+  const dy = e.changedTouches[0].clientY - touchStart.clientY;
+  if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) showPhoto(selected + (dx < 0 ? 1 : -1));
+  touchStart = null;
+});
