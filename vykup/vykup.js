@@ -23,7 +23,7 @@ function chooseCity(city) {
   selectedCity = city;
   $('[data-region]').textContent = cities.querySelector('[data-option="' + city + '"]').textContent;
   const car = $('#car-photo');
-  car.src = spb ? 'spb.webp' : 'car.webp';
+  car.src = new URL(spb ? 'spb.webp' : 'car.webp', car.src).href;
   car.alt = spb ? 'Серебристый седан у набережной Невы' : 'Серебристый седан у Москва-Сити';
   for (const btn of cities.children) btn.setAttribute('aria-pressed', String(btn.dataset.option === city));
   const url = new URL(location.href);
