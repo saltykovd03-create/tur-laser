@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#061226">
   <link rel="icon" href="../vykup/auto.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=21">
-  <link rel="stylesheet" href="../vykup/vykup.css?v=focus15a">
+  <link rel="stylesheet" href="../vykup/vykup.css?v=duo15">
   <script defer src="../vykup/vykup.js?v=focus15a"></script>
 </head>
 <body id="top">
@@ -21,6 +21,8 @@
   <symbol id="phone" viewBox="0 0 24 24"><path d="M8 3H4Q1 3 3 9q3 9 12 12 6 2 6-1v-4l-5-2-2 2q-4-2-6-6l2-2Z"/></symbol>
   <symbol id="auto" viewBox="0 0 32 32"><path d="M4 13 7 6q.4-1 2-1h14q1.6 0 2 1l3 7 2 3v10h-5v-3H7v3H2V16l2-3Zm0 0h24M2 11l2 1m24 0 2-1M6 17l4 1m12 0 4-1m-13 2h6"/></symbol>
   <symbol id="contract" viewBox="0 0 32 32"><path d="M17 29H5V3h15l6 6v5M19 3v7h7M10 14h9m-9 5h4m-4 5h3m5 4 1-5 9-9 3 3-9 10Zm9-12 2 2"/></symbol>
+  <symbol id="clock" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M16 8v9l6 3"/></symbol>
+  <symbol id="pay" viewBox="0 0 32 32"><rect x="2" y="6" width="28" height="20" rx="3"/><path d="M2 12h28M7 21h6"/></symbol>
 </svg>
 <header class="bar">
   <div class="frame bar-inner">
@@ -29,7 +31,7 @@
     <a class="buy-link" href="#top" aria-current="page" aria-label="TUR-AUTO — выкуп авто"><span>TUR<img src="../vykup/auto.svg" width="66" height="30" alt="">AUTO</span></a>
   </div>
     <nav id="links" aria-label="Разделы сайта">
-      <a href="#price">Оценка авто</a><a href="#process">Как продать</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+      <a href="#price">Оценка</a><a href="#advantages">Преимущества</a><a href="#process">Как продать</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
     </nav>
     <div class="region">
       <button id="city-button" type="button" aria-controls="cities" aria-expanded="false"><span data-region>Санкт-Петербург</span><svg viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
@@ -41,7 +43,7 @@
 </header>
 <main>
   <section class="cover">
-    <div class="scene"><img id="car-photo" src="../vykup/focus-spb.webp" width="1672" height="941" alt="Серебристый Ford Focus на набережной Невы в Санкт-Петербурге" fetchpriority="high"></div>
+    <div class="scene"><img id="car-photo" src="../vykup/bmw-vaz-spb.webp" width="1672" height="941" alt="Вишнёвые «Жигули» ВАЗ-2107 и серебристая BMW на набережной Невы в Санкт-Петербурге" fetchpriority="high"></div>
     <div class="frame offer">
       <p class="place"><svg><use href="#pin"/></svg><span id="place">Санкт-Петербург и вся Россия</span></p>
       <h1>Выкупим любой<br>авто <span>сегодня</span></h1>
@@ -52,11 +54,11 @@
       </div>
     </div>
   </section>
-  <section class="process" aria-label="Почему TUR-AUTO">
+  <section class="process" aria-label="Сроки оценки и осмотра">
     <ol class="frame">
-      <li><svg><use href="#call"/></svg><div><h2>Оценка за 10 минут</h2><p>Бесплатно оценим авто по телефону. Принимаем заявки круглосуточно.</p></div></li>
+      <li><svg><use href="#call"/></svg><div><h2>Оценка за 10 минут</h2><p>По телефону уточним состояние машины и назовём примерную цену.</p></div></li>
       <li><svg><use href="#auto"/></svg><div><h2>Осмотр за 1 час</h2><p>В Санкт-Петербурге приедем к машине. В других городах согласуем выезд отдельно.</p></div></li>
-      <li><svg><use href="#contract"/></svg><div><h2>До 98% рыночной цены</h2><p>Полная сумма в договоре. Расчёт в день обращения без комиссии.</p></div></li>
+      <li><svg><use href="#clock"/></svg><div><h2>Заявки 24/7</h2><p>Оставьте номер в любое время. Для первого звонка фото и документы не нужны.</p></div></li>
     </ol>
   </section>
   <section class="block frame estimate" id="price">
@@ -94,8 +96,22 @@
       </div>
     </form>
   </section>
+  <section class="block benefits" id="advantages" aria-labelledby="advantages-title">
+    <div class="frame">
+      <p class="eyebrow">02 / TUR-AUTO</p>
+      <h2 id="advantages-title">Наши <span>преимущества</span></h2>
+      <ul class="benefit-grid">
+        <li><h3>5 лет</h3><p>Выкупаем машины от «Жигулей» до BMW, в том числе после ДТП и с поломками.</p></li>
+        <li><h3>До 98%</h3><p>От рыночной стоимости автомобиля. На осмотре объясним, как состояние машины влияет на цену.</p></li>
+        <li><h3>0 ₽</h3><p>За оценку и оформление. Вы получаете всю сумму по договору без комиссии.</p></li>
+        <li><svg aria-hidden="true"><use href="#pin"/></svg><div><h3>Санкт-Петербург и вся Россия</h3><p>Выезжаем на осмотр по Санкт-Петербургу и принимаем заявки из любого региона России.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#contract"/></svg><div><h3>Полная цена в договоре</h3><p>На месте оформим договор и акт передачи. Укажем всю сумму и способ оплаты.</p></div></li>
+        <li><svg aria-hidden="true"><use href="#pay"/></svg><div><h3>Деньги в день обращения</h3><p>Рассчитаемся сразу после подписания договора. Ключи передадите, когда получите деньги.</p></div></li>
+      </ul>
+    </div>
+  </section>
   <section class="block journey" id="process"><div class="frame">
-    <p class="eyebrow">02 / Как продать</p>
+    <p class="eyebrow">03 / Как продать</p>
     <h2>От звонка <span>до расчёта</span></h2>
     <ol class="route">
       <li><h3>Оценка по телефону</h3><p>Расскажите оценщику о машине. Сравним её с похожими авто на рынке и назовём предварительную цену.</p></li>
@@ -107,7 +123,7 @@
     </ol>
   </div></section>
   <section class="block frame scenarios" id="cars" aria-labelledby="cars-title">
-    <p class="eyebrow">03 / Автомобили</p>
+    <p class="eyebrow">04 / Автомобили</p>
     <h2 id="cars-title">Какую машину <span>вы продаёте?</span></h2>
     <div class="options" role="group" aria-label="Состояние автомобиля">
       <button type="button" aria-pressed="true" aria-controls="case-0">На ходу</button>
@@ -123,7 +139,7 @@
     </div>
   </section>
   <section class="block guide" id="photos"><div class="frame">
-    <p class="eyebrow">04 / Фотографии</p>
+    <p class="eyebrow">05 / Фотографии</p>
     <h2>Какие фото <span>могут пригодиться</span></h2>
     <p>Для заявки фото не нужны. Если при разговоре оценщик попросит снимки, покажите машину при дневном свете. Нажмите на фото, чтобы рассмотреть пример.</p>
     <div class="gallery">
@@ -135,7 +151,7 @@
   </div></section>
   <section class="block frame stories" id="reviews" aria-label="Примеры отзывов" aria-roledescription="Карусель">
     <div class="story-heading">
-      <p class="eyebrow">05 / О нас</p>
+      <p class="eyebrow">06 / О нас</p>
       <h2>Отзывы<br> <span>владельцев авто</span></h2>
       <p class="note">Здесь показаны примеры. Тексты и оценки вымышлены.</p>
     </div>
@@ -173,7 +189,7 @@
     </div>
   </section>
   <section class="block frame questions" id="faq">
-    <div><p class="eyebrow">06 / Вопросы</p><h2>Перед <span>продажей</span></h2></div>
+    <div><p class="eyebrow">07 / Вопросы</p><h2>Перед <span>продажей</span></h2></div>
     <div>
       <details open><summary>Чем выкуп отличается от продажи по объявлению?</summary><p>Машину покупаем мы. Вам не нужно размещать объявление, отвечать на звонки и показывать автомобиль разным людям. После осмотра вы сразу решаете, продавать ли его по предложенной цене.</p></details>
       <details><summary>Сколько времени займёт продажа?</summary><p>Предварительная оценка займёт около 10 минут, осмотр — до часа. Время выезда зависит от города и района. Чтобы продать машину сегодня, назовите менеджеру адрес и удобное время.</p></details>
@@ -186,7 +202,7 @@
     </div>
   </section>
   <section class="block contacts" id="contacts"><div class="frame">
-    <p class="eyebrow">07 / Контакты</p><h2>Обсудим <span>вашу машину</span></h2>
+    <p class="eyebrow">08 / Контакты</p><h2>Обсудим <span>вашу машину</span></h2>
     <div class="offices">
       <div><h3>Менеджер · Санкт-Петербург и&nbsp;вся&nbsp;Россия</h3><a href="tel:+79502547086">+7 950 254-70-86</a></div>
       <div class="actions"><a class="primary" href="tel:+79502547086"><svg><use href="#phone"/></svg>Позвонить</a><a class="secondary" href="https://t.me/+79502547086" target="_blank" rel="noopener noreferrer"><svg><use href="#tg"/></svg>Telegram</a></div>
