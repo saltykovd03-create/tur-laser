@@ -1,9 +1,9 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const form = $('#estimate');
-const openedAt = Date.now();
+let openedAt = Date.now();
+let selectedCity = 'spb';
 const sendButton = $('#send');
-let selectedCity = '';
 const fields = $('#fields');
 const menu = $('.menu');
 const cities = $('#cities');
@@ -19,18 +19,15 @@ function openCities(open) {
   picker.setAttribute('aria-expanded', String(open));
 }
 function chooseCity(city) {
-  const spb = city === 'spb';
   selectedCity = city;
   $('[data-region]').textContent = cities.querySelector('[data-option="' + city + '"]').textContent;
-  const car = $('#car-photo');
-  car.src = new URL(spb ? 'spb.webp' : 'car.webp', car.src).href;
-  car.alt = spb ? 'Серебристый седан у набережной Невы' : 'Серебристый седан у Москва-Сити';
   for (const btn of cities.children) btn.setAttribute('aria-pressed', String(btn.dataset.option === city));
   const url = new URL(location.href);
   url.searchParams.set('city', city);
   history.replaceState(null, '', url);
 }
-if ([...cities.children].some(btn => btn.dataset.option === params.get('city'))) chooseCity(params.get('city'));
+const requestedCity = params.get('city');
+if (requestedCity) chooseCity(requestedCity === 'spb' ? 'spb' : 'other');
 picker.onclick = () => {openMenu(false); openCities(cities.hidden);};
 menu.onclick = () => {openCities(false); openMenu(!$('#links').classList.contains('open'));};
 cities.onclick = e => {
@@ -101,7 +98,10 @@ form.onsubmit = async e => {
   const submission = Object.fromEntries(new FormData(form));
   submission.phone = '+' + number;
   submission.t = String(openedAt);
-  if (selectedCity) submission.city = selectedCity;
+  submission.city = selectedCity;
+  // Короткая форма принимает до 80 символов в поле авто (45 на модель и 35 на отметки).
+  const conditions = selectedConditions();
+  submission.car = [submission.car.trim(), conditions.join(', ')].filter(Boolean).join(' — ');
   const lock = busy => {
     fields.disabled = picker.disabled = busy;
     form.setAttribute('aria-busy', String(busy));
@@ -128,6 +128,7 @@ form.onsubmit = async e => {
       return;
     }
     if (!response.ok || (await response.json()).ok !== true) throw new Error();
+    $('#chosen').textContent = conditions.join(' · ');
     fields.hidden = true;
     form.reset();
     lastPhone = '';
@@ -141,6 +142,52 @@ form.onsubmit = async e => {
     lock(false);
   }
 };
+function newApplication() {
+  openedAt = Date.now();
+  for (const button of conditionButtons) button.setAttribute('aria-pressed','false');
+  $('#condition-tip').textContent = '';
+  $('#chosen').textContent = '';
+  $('#received').hidden = true;
+  fields.hidden = false;
+}
+$('#again').onclick = () => {
+  newApplication();
+  phone.focus();
+};
+const options = [...document.querySelectorAll('.options button')];
+for (const tab of options) {
+  tab.onclick = () => {
+    for (const btn of options) {
+      btn.setAttribute('aria-pressed',String(tab===btn));
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = tab!==btn;
+    }
+  };
+}
+const conditionButtons = [...document.querySelectorAll('.condition button')];
+const selectedConditions = () => conditionButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.textContent);
+const tips = [
+  'При звонке оценщик уточнит год выпуска, пробег и комплектацию.',
+  'Расскажите, куда пришёлся удар. Фото повреждений можно прислать после звонка.',
+  'Скажите, где стоит машина и можно ли к ней подъехать. Обсудим вывоз.',
+  'Уточните остаток по кредиту. Вместе обсудим условия банка.'
+];
+function selectCondition(index, force = false) {
+  const button = conditionButtons[index];
+  const enable = force || button.getAttribute('aria-pressed') !== 'true';
+  if (enable && (index === 0 || index === 2)) conditionButtons[2-index].setAttribute('aria-pressed','false');
+  button.setAttribute('aria-pressed',String(enable));
+  const active = enable ? index : conditionButtons.findIndex(b => b.getAttribute('aria-pressed') === 'true');
+  $('#condition-tip').textContent = tips[active] || '';
+  if (active >= 0) options[active].click();
+}
+conditionButtons.forEach((button,index) => button.onclick = () => selectCondition(index));
+document.querySelectorAll('.example a').forEach((link,index) => {
+  link.onclick = () => {
+    if (fields.disabled) return;
+    if (fields.hidden) newApplication();
+    selectCondition(index,true);
+  };
+});
 sendButton.disabled = false;
 const gallery = [...document.querySelectorAll('.gallery button')];
 const dialog = $('dialog');
@@ -173,3 +220,34 @@ dialog.addEventListener('touchend', e => {
   if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) showPhoto(selected + (dx < 0 ? 1 : -1));
   touchStart = null;
 });
+
+const stories = [...document.querySelectorAll('.story')];
+const storyList = $('.story-list');
+let storyIndex = 0;
+function turnStory(delta) {
+  stories[storyIndex].hidden = true;
+  storyIndex = (storyIndex + delta + stories.length) % stories.length;
+  stories[storyIndex].hidden = false;
+  $('.story-count').textContent = String(storyIndex+1).padStart(2,'0') + ' / ' + String(stories.length).padStart(2,'0');
+}
+$('.story-controls button:first-child').onclick = () => turnStory(-1);
+$('.story-controls button:last-child').onclick = () => turnStory(1);
+storyList.onkeydown = e => {
+  if (['ArrowLeft','ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    turnStory(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+};
+let pointer = null;
+storyList.onpointerdown = e => {
+  if (!e.isPrimary || e.button !== 0) return;
+  pointer = {x:e.clientX, y:e.clientY, id:e.pointerId};
+  storyList.setPointerCapture(e.pointerId);
+};
+storyList.onpointercancel = () => pointer = null;
+storyList.onpointerup = e => {
+  if (!pointer || e.pointerId!==pointer.id) return;
+  const dx=e.clientX-pointer.x, dy=e.clientY-pointer.y;
+  pointer=null;
+  if (Math.abs(dx) > Math.max(42,1.4*Math.abs(dy))) turnStory(dx<0 ? 1 : -1);
+};
