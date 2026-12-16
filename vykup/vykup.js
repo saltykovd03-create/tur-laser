@@ -99,9 +99,7 @@ form.onsubmit = async e => {
   submission.phone = '+' + number;
   submission.t = String(openedAt);
   submission.city = selectedCity;
-  // Короткая форма принимает до 80 символов в поле авто (45 на модель и 35 на отметки).
-  const conditions = selectedConditions();
-  submission.car = [submission.car.trim(), conditions.join(', ')].filter(Boolean).join(' — ');
+  submission.car = submission.car.trim();
   const lock = busy => {
     fields.disabled = picker.disabled = busy;
     form.setAttribute('aria-busy', String(busy));
@@ -128,7 +126,6 @@ form.onsubmit = async e => {
       return;
     }
     if (!response.ok || (await response.json()).ok !== true) throw new Error();
-    $('#chosen').textContent = conditions.join(' · ');
     fields.hidden = true;
     form.reset();
     lastPhone = '';
@@ -144,9 +141,6 @@ form.onsubmit = async e => {
 };
 function newApplication() {
   openedAt = Date.now();
-  for (const button of conditionButtons) button.setAttribute('aria-pressed','false');
-  $('#condition-tip').textContent = '';
-  $('#chosen').textContent = '';
   $('#received').hidden = true;
   fields.hidden = false;
 }
@@ -154,40 +148,6 @@ $('#again').onclick = () => {
   newApplication();
   phone.focus();
 };
-const options = [...document.querySelectorAll('.options button')];
-for (const tab of options) {
-  tab.onclick = () => {
-    for (const btn of options) {
-      btn.setAttribute('aria-pressed',String(tab===btn));
-      document.getElementById(btn.getAttribute('aria-controls')).hidden = tab!==btn;
-    }
-  };
-}
-const conditionButtons = [...document.querySelectorAll('.condition button')];
-const selectedConditions = () => conditionButtons.filter(button => button.getAttribute('aria-pressed') === 'true').map(button => button.textContent);
-const tips = [
-  'При звонке оценщик уточнит год выпуска, пробег и комплектацию.',
-  'Расскажите, куда пришёлся удар. Фото повреждений можно прислать после звонка.',
-  'Скажите, где стоит машина и можно ли к ней подъехать. Обсудим вывоз.',
-  'Уточните остаток по кредиту. Вместе обсудим условия банка.'
-];
-function selectCondition(index, force = false) {
-  const button = conditionButtons[index];
-  const enable = force || button.getAttribute('aria-pressed') !== 'true';
-  if (enable && (index === 0 || index === 2)) conditionButtons[2-index].setAttribute('aria-pressed','false');
-  button.setAttribute('aria-pressed',String(enable));
-  const active = enable ? index : conditionButtons.findIndex(b => b.getAttribute('aria-pressed') === 'true');
-  $('#condition-tip').textContent = tips[active] || '';
-  if (active >= 0) options[active].click();
-}
-conditionButtons.forEach((button,index) => button.onclick = () => selectCondition(index));
-document.querySelectorAll('.example a').forEach((link,index) => {
-  link.onclick = () => {
-    if (fields.disabled) return;
-    if (fields.hidden) newApplication();
-    selectCondition(index,true);
-  };
-});
 sendButton.disabled = false;
 const gallery = [...document.querySelectorAll('.gallery button')];
 const dialog = $('dialog');
