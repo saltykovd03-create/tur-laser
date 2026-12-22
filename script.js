@@ -13,8 +13,8 @@
   const PHONE_DISPLAY = '+7 993 334-58-77';
 
   const CITY_META = {
-    spb: { label: 'Санкт-Петербург', place: 'Санкт-Петербург и Ленобласть · выезд от 30 мин' },
-    msk: { label: 'Москва', place: 'Москва и Подмосковье · выезд от 30 мин' },
+    spb: { label: 'Санкт-Петербург' },
+    msk: { label: 'Москва' },
   };
 
   function track(goal) {
@@ -39,8 +39,6 @@
 
   const menuBtn = $('.menu');
   const nav = $('#links');
-  const cityBtn = $('#city-button');
-  const citiesMenu = $('#cities');
   const form = $('#estimate');
   const fields = $('#fields');
   const sendBtn = $('#send');
@@ -50,64 +48,40 @@
   const receivedEl = $('#received');
 
   function openMenu(open) {
+    if (!nav || !menuBtn) return;
     nav.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
   }
-  function openCities(open) {
-    citiesMenu.hidden = !open;
-    cityBtn.setAttribute('aria-expanded', String(open));
-  }
 
-  function chooseCity(code, updatePlace = false) {
+  function chooseCity(code) {
     if (!CITY_META[code]) return;
     selectedCity = code;
-    $('[data-region]').textContent = CITY_META[code].label;
-    for (const btn of citiesMenu.children) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.option === code));
-    }
     for (const btn of $$('[data-city-choice]')) {
       btn.setAttribute('aria-checked', String(btn.dataset.cityChoice === code));
-    }
-    if (updatePlace) {
-      $('#place').textContent = CITY_META[code].place;
     }
   }
 
   const initialCityParam = new URLSearchParams(location.search).get('city');
   if (initialCityParam === 'msk' || initialCityParam === 'spb') {
-    chooseCity(initialCityParam, true);
+    chooseCity(initialCityParam);
   }
 
-  cityBtn.onclick = () => {
-    openMenu(false);
-    openCities(citiesMenu.hidden);
-  };
-  menuBtn.onclick = () => {
-    openCities(false);
-    openMenu(!nav.classList.contains('open'));
-  };
-  citiesMenu.onclick = (e) => {
-    const opt = e.target.closest('[data-option]');
-    if (!opt) return;
-    openCities(false);
-    cityBtn.focus();
-    chooseCity(opt.dataset.option, true);
-  };
+  if (menuBtn) {
+    menuBtn.onclick = () => openMenu(!nav.classList.contains('open'));
+  }
   $$('[data-city-choice]').forEach((btn) => {
-    btn.onclick = () => chooseCity(btn.dataset.cityChoice, true);
+    btn.onclick = () => chooseCity(btn.dataset.cityChoice);
   });
-  nav.onclick = (e) => {
-    if (e.target.tagName === 'A') openMenu(false);
-  };
+  if (nav) {
+    nav.onclick = (e) => {
+      if (e.target.tagName === 'A') openMenu(false);
+    };
+  }
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.region')) openCities(false);
     if (!e.target.closest('.menu') && !e.target.closest('nav')) openMenu(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      openMenu(false);
-      openCities(false);
-    }
+    if (e.key === 'Escape') openMenu(false);
   });
 
   /* --- Маска российского телефона --- */
@@ -305,7 +279,6 @@
   function setFormBusy(busy) {
     submitting = busy;
     fields.disabled = busy;
-    cityBtn.disabled = busy;
     sendBtn.disabled = busy;
     form.setAttribute('aria-busy', String(busy));
   }
@@ -334,7 +307,6 @@
       t: openedAt,
     };
 
-    openCities(false);
     setPhoneError('');
     setFormBusy(true);
     setStatus('Отправляем заявку…', { busy: true });

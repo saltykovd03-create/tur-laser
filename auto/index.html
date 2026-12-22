@@ -9,12 +9,13 @@
   <meta name="theme-color" content="#061226">
   <link rel="icon" href="../vykup/auto.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=21">
-  <link rel="stylesheet" href="../vykup/vykup.css?v=layout16">
-  <script defer src="../vykup/vykup.js?v=layout16"></script>
+  <link rel="stylesheet" href="../vykup/vykup.css?v=layout18">
+  <script defer src="../vykup/vykup.js?v=layout17"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M5 9h14m-4-4 4 4-4 4M19 15H5m4-4-4 4 4 4"/></symbol>
   <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.98 3.75c.33-1.42-.95-1.53-2.03-1.1L2.79 9.38c-1.17.46-1.16 1.17-.22 1.47l4.42 1.38L17.23 5.8c.47-.28.92-.13.56.2l-8.3 7.5-.33 4.65c.48 0 .69-.21.96-.47l2.17-2.11 4.51 3.33c.83.46 1.42.23 1.63-.77Z"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
   <symbol id="call" viewBox="0 0 32 32"><rect x="7" y="3" width="18" height="26" rx="4"/><path d="M13 7h6m-4 18h2"/></symbol>
@@ -27,8 +28,9 @@
 </svg>
 <header class="bar">
   <div class="frame bar-inner">
-    <div class="directions" role="group" aria-label="Направление работы">
+    <div class="directions" role="group" aria-label="Переключатель направлений TUR-LASER и TUR-AUTO">
     <a class="laser-link" href="../" aria-label="TUR-LASER — очистка VIN"><img src="../img/logo.png" width="2051" height="622" alt="TUR-LASER"></a>
+    <span class="dir-swap" aria-hidden="true" title="Переключить направление"><svg viewBox="0 0 24 24"><use href="#swap"/></svg></span>
     <a class="buy-link" href="#top" aria-current="page" aria-label="TUR-AUTO — выкуп авто"><span>TUR<img src="../vykup/auto.svg" width="66" height="30" alt="">AUTO</span></a>
   </div>
     <nav id="links" aria-label="Разделы сайта">

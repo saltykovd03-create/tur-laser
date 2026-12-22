@@ -87,22 +87,16 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 }
 .dir-swap svg{width:14px;height:14px;stroke-width:2.1}
 
-nav{display:flex;align-items:center;font-weight:550;gap:clamp(10px,1.35vw,22px);font-size:15.5px}
+nav{display:flex;align-items:center;font-weight:550;gap:clamp(12px,1.35vw,20px);font-size:15.5px}
 nav a{white-space:nowrap;transition:color .2s}
-nav a:hover,.bottom a:hover,.region>a:hover,.text-link,.place svg,.block h2 span,.avito-links a:hover{color:var(--ice)}
+nav a:hover,.bottom a:hover,.bar-tel:hover,.text-link,.block h2 span,.avito-links a:hover{color:var(--ice)}
 
-.region{position:relative;display:grid;justify-items:end;gap:2px}
-.region>a{font:700 15.5px/1.25 var(--head);white-space:nowrap;letter-spacing:-.02em}
-[data-phone] span{font:600 13.5px var(--body);color:var(--ice);margin-right:6px}
-#city-button{display:flex;align-items:center;gap:4px;color:var(--ice);font-size:14.5px;line-height:1.25}
-#city-button svg{width:14px;height:14px}
-#cities{
-  position:absolute;right:0;top:calc(100% + 8px);z-index:30;
-  background:#10233d;border:1px solid var(--l15);border-radius:14px;overflow:hidden;
-  box-shadow:0 14px 36px rgba(0,0,0,.55);min-width:176px;
+.bar-tel{
+  display:inline-flex;align-items:center;gap:7px;
+  font:700 15.5px/1.2 var(--head);white-space:nowrap;letter-spacing:-.02em;
+  color:#fff;transition:color .2s;
 }
-#cities button{display:block;width:100%;padding:11px 18px;text-align:left;white-space:nowrap;font-size:15px}
-#cities button:hover,#cities button[aria-pressed="true"]{background:var(--a15);color:#fff}
+.bar-tel svg{width:16px;height:16px;color:var(--ice)}
 
 .menu{display:none}
 
@@ -137,19 +131,19 @@ nav a:hover,.bottom a:hover,.region>a:hover,.text-link,.place svg,.block h2 span
   grid-template-columns:41% minmax(0,1fr);
   grid-template-rows:auto 1fr;
   column-gap:3%;
-  row-gap:18px;
-  padding-block:clamp(22px,2.8vw,40px) clamp(32px,3.5vw,52px);
+  row-gap:16px;
+  padding-block:clamp(22px,2.8vw,38px) clamp(32px,3.5vw,50px);
 }
-.place{
-  display:flex;align-items:center;gap:6px;
-  font:650 12.5px/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ice);
-}
-.place svg{width:16px;height:16px}
 h1{
-  font:850 clamp(26px,2.42vw,36px)/1.06 var(--head);
-  letter-spacing:-.042em;text-transform:uppercase;margin-top:8px;
+  font:850 clamp(24px,2.28vw,34px)/1.07 var(--head);
+  letter-spacing:-.042em;text-transform:uppercase;
 }
 h1 span{color:var(--ice)}
+.hero-sub{
+  margin-top:9px;
+  color:var(--light);
+  font:550 15.5px/1.35 var(--body);
+}
 
 /* Видео-карточка + 4 стеклянные плашки */
 .scene{
@@ -175,11 +169,11 @@ h1 span{color:var(--ice)}
 
 .perks{
   position:absolute;inset:18px;z-index:2;
-  display:grid;grid-template-columns:1fr 1fr;align-content:space-between;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:space-between;
   gap:10px;list-style:none;
 }
 .perks li{
-  display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;
+  display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;min-width:0;
   padding:10px 14px;border-radius:15px;
   border:1px solid rgba(186,230,253,.34);
   background:rgba(5,20,42,.78);
@@ -362,27 +356,28 @@ dialog::backdrop{background:rgba(2,10,22,.86)}
 .strip button,.close{width:44px;height:44px;font:22px var(--head);color:var(--ice);display:grid;place-items:center}
 .close{position:absolute;top:10px;right:10px;background:var(--glass);border-radius:50%;color:#fff}
 
-/* --- Блок 4: Как мы работаем --- */
-.journey-wrap{background:var(--bg-2);border-block:1px solid var(--l10)}
+/* --- Блок 4: Как мы работаем (компактный) --- */
+.journey-wrap{background:var(--bg-2);border-block:1px solid var(--l10);padding-block:44px}
+.journey-wrap h2{margin-bottom:16px}
 .route{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
   list-style:none;counter-reset:step;
 }
 .route li{
   counter-increment:step;position:relative;
-  border:1px solid var(--l12);border-radius:20px;padding:clamp(20px,2vw,28px);
+  border:1px solid var(--l12);border-radius:16px;padding:16px 18px;
   background:linear-gradient(135deg,rgba(125,211,252,.07),rgba(10,28,54,.65));
 }
 .route li::before{
   content:counter(step,decimal-leading-zero);
-  font:800 22px/1.1 var(--head);letter-spacing:-.04em;color:var(--ice);
-  display:block;margin-bottom:20px;
+  font:800 19px/1.1 var(--head);letter-spacing:-.04em;color:var(--ice);
+  display:block;margin-bottom:12px;
 }
 .route li::after{
-  content:"";position:absolute;left:76px;right:24px;top:calc(clamp(20px,2vw,28px) + 12px);
+  content:"";position:absolute;left:58px;right:18px;top:26px;
   height:1px;background:linear-gradient(90deg,var(--a50),transparent);
 }
-.route p{margin-top:8px;color:#c6d6e8;line-height:1.4;font-size:17px}
+.route p{margin-top:5px;color:#c6d6e8;line-height:1.34;font-size:15.5px}
 
 /* --- Блок 5: Отзывы с Авито --- */
 .stories{
@@ -466,22 +461,20 @@ details p{padding:0 10px 20px 0;font-size:17.5px;line-height:1.5;color:var(--lig
 /* --- Адаптив: планшеты и телефоны --- */
 @media(max-width:1180px){
   .frame{width:92%}
-  nav{font-size:14.5px;gap:11px}
   .bar-inner{gap:12px}
-  .region>a{font-size:14.5px}
-}
-@media(max-width:980px){
+  .bar-tel{margin-left:auto;font-size:15px}
   .menu{width:42px;height:44px;display:grid;align-content:center;justify-content:center;gap:6px}
   .menu span{width:22px;height:2px;background:#fff;transition:transform .2s}
   .menu[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
   .menu[aria-expanded="true"] span+span{transform:translateY(-4px) rotate(-45deg)}
-  .region{margin-left:auto}
   nav{
     display:none;position:absolute;inset:100% 0 auto;background:var(--bg);
     box-shadow:0 24px 36px rgba(2,8,20,.65);padding:10px 5% 20px;border-bottom:1px solid var(--l12);
   }
   nav.open{display:grid;gap:0}
   nav a{padding:12px 0;border-top:1px solid var(--l10);font-size:18px}
+}
+@media(max-width:980px){
   .questions,.stories{grid-template-columns:1fr;gap:20px}
   .story-list{grid-row:auto;grid-column:auto}
   .story-controls{justify-content:center;margin-top:4px}
@@ -491,11 +484,11 @@ details p{padding:0 10px 20px 0;font-size:17.5px;line-height:1.5;color:var(--lig
   .scene{min-height:0;aspect-ratio:1.68;border-radius:18px}
   .benefit-grid{grid-template-columns:1fr 1fr}
   .benefit-stat,.benefit-card{grid-column:auto}
-  .route{grid-template-columns:1fr;gap:12px}
-  .route li{padding:18px 18px 18px 66px;border-radius:16px}
-  .route li::before{position:absolute;top:18px;left:18px;margin:0}
+  .route{grid-template-columns:1fr;gap:10px}
+  .route li{padding:14px 16px 14px 56px;border-radius:14px}
+  .route li::before{position:absolute;top:14px;left:16px;margin:0}
   .route li::after{display:none}
-  .block{padding-block:42px}
+  .block{padding-block:40px}
 }
 @media(max-width:650px){
   :root{--hdr:96px;--switch-top:7px}
@@ -515,19 +508,15 @@ details p{padding:0 10px 20px 0;font-size:17.5px;line-height:1.5;color:var(--lig
   .dir-swap{width:22px;height:22px}
   .dir-swap svg{width:12px;height:12px}
 
-  .bar-inner{min-height:var(--hdr);display:grid;grid-template-columns:1fr auto;gap:0;align-content:end;padding-bottom:4px}
-  .bar .region{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
-  #city-button{font-size:14px;min-height:38px}
-  #cities{left:0;right:auto;top:100%}
-  [data-phone] span{display:block;text-align:right;font-size:11.5px;margin:0;line-height:1.1}
-  .region>a{font-size:13.5px;line-height:1.2}
-  .bar .menu{margin-left:6px;margin-right:-8px;height:38px}
+  .bar-inner{height:var(--hdr);min-height:var(--hdr);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-bottom:4px}
+  .bar-tel{margin-left:0;font-size:14.5px;min-height:40px}
+  .bar-tel svg{width:15px;height:15px}
+  .bar .menu{margin-right:-8px;height:40px}
 
-  /* Первый экран 390×844 */
-  .cover{padding-block:8px 20px;gap:9px}
-  .place{font-size:11px;letter-spacing:.09em;gap:5px}
-  .place svg{width:14px;height:14px}
-  h1{font-size:clamp(22px,6.15vw,28px);line-height:1.06;margin-top:4px;letter-spacing:-.04em}
+  /* Первый экран 390×844: чище и воздушнее */
+  .cover{padding-block:10px 20px;gap:10px}
+  h1{font-size:clamp(20.5px,5.55vw,26px);line-height:1.08;letter-spacing:-.04em}
+  .hero-sub{margin-top:5px;font-size:13.2px;line-height:1.3;color:var(--light);white-space:nowrap}
 
   .scene{aspect-ratio:auto;height:208px;border-radius:16px;background-position:50% 47%}
   .scene__video{object-position:50% 47%}
@@ -582,8 +571,16 @@ details p{padding:0 10px 20px 0;font-size:17.5px;line-height:1.5;color:var(--lig
   .slider-controls button{width:42px;height:42px}
   .dialog-shots{grid-template-columns:1fr}
 
-  .story{padding:18px 16px;gap:14px;border-radius:16px}
-  .story blockquote{font-size:16px;line-height:1.42}
+  /* Компактный блок 4 «Как мы работаем» на мобильном */
+  .journey-wrap{padding-block:26px}
+  .route{gap:8px}
+  .route li{padding:10px 13px 10px 44px;border-radius:13px}
+  .route li::before{top:10px;left:13px;font-size:16px}
+  .route h3{font-size:15.5px;line-height:1.2}
+  .route p{margin-top:2px;font-size:13.8px;line-height:1.28}
+
+  .story{padding:16px 15px;gap:12px;border-radius:15px}
+  .story blockquote{font-size:15.5px;line-height:1.4}
   .avito-badge{padding:13px 14px;border-radius:14px}
   .avito-badge__score strong{font-size:16px}
   .avito-badge__score span:last-child{font-size:14px}

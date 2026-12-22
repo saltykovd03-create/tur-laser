@@ -15,8 +15,8 @@
   <link rel="preload" href="fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/sofia-sans-semi-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="img/hero-laser-poster.jpg" as="image">
-  <link rel="stylesheet" href="laser.css?v=1">
-  <script defer src="script.js?v=7"></script>
+  <link rel="stylesheet" href="laser.css?v=3">
+  <script defer src="script.js?v=8"></script>
   <!-- Счётчик аналитики: Яндекс.Метрика сюда, window.YM_ID = номер счётчика -->
 </head>
 <body id="top">
@@ -47,7 +47,7 @@
       <span class="dir-swap" aria-hidden="true" title="Переключить направление">
         <svg viewBox="0 0 24 24"><use href="#swap"/></svg>
       </span>
-      <a class="buy-link" href="auto/" aria-label="TUR-AUTO — выкуп авто">
+      <a class="buy-link" href="./auto/" aria-label="TUR-AUTO — выкуп авто">
         <span>TUR<img src="vykup/auto.svg" width="66" height="30" alt="">AUTO</span>
       </a>
     </div>
@@ -60,17 +60,9 @@
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <div class="region">
-      <button id="city-button" type="button" aria-controls="cities" aria-expanded="false">
-        <span data-region>Санкт-Петербург</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
-      </button>
-      <a data-phone href="tel:+79933345877" data-goal="call_click"><span>Ежедневно 9–21</span> +7 993 334-58-77</a>
-      <div id="cities" hidden>
-        <button type="button" data-option="spb" aria-pressed="true">Санкт-Петербург</button>
-        <button type="button" data-option="msk" aria-pressed="false">Москва</button>
-      </div>
-    </div>
+    <a class="bar-tel" href="tel:+79933345877" data-goal="call_click">
+      <svg aria-hidden="true"><use href="#phone"/></svg>+7 993 334-58-77
+    </a>
     <button class="menu" type="button" aria-label="Меню" aria-controls="links" aria-expanded="false">
       <span></span><span></span>
     </button>
@@ -78,11 +70,11 @@
 </header>
 
 <main>
-  <!-- 1. Hero: видео процесса + 4 плашки + короткая форма -->
+  <!-- 1. Hero: чистый заголовок + 1-строчная подпись + видео + 4 короткие плашки + форма -->
   <section class="frame cover" id="hero" aria-labelledby="headline">
     <div class="offer">
-      <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span id="place">Санкт-Петербург и Москва</span></p>
-      <h1 id="headline">Очистим VIN лазером<br><span>без экспертизы</span></h1>
+      <h1 id="headline">Очистим VIN и номер двигателя <span>лазером</span></h1>
+      <p class="hero-sub">Москва и Санкт-Петербург · без экспертизы</p>
     </div>
 
     <div class="scene" aria-label="Видео работы импульсного лазера по коррозии на номере VIN">
@@ -92,19 +84,19 @@
       <ul class="perks" aria-label="Ключевые преимущества лазерной очистки">
         <li class="perk--warn">
           <svg aria-hidden="true"><use href="#warn"/></svg>
-          <div>Не используйте щётки<strong>царапины → экспертиза</strong></div>
+          <div>Без щёток и химии<strong>металл без царапин</strong></div>
         </li>
         <li>
           <svg aria-hidden="true"><use href="#spark"/></svg>
-          <div>Импульсный лазер<strong>лучшее решение</strong></div>
+          <div>Импульсный лазер<strong>снимает коррозию</strong></div>
         </li>
         <li>
           <svg aria-hidden="true"><use href="#shield"/></svg>
-          <div>1 000+ машин<strong>спасены от экспертизы</strong></div>
+          <div>1 000+ машин<strong>прошли ГИБДД</strong></div>
         </li>
         <li>
           <svg aria-hidden="true"><use href="#clock"/></svg>
-          <div>10 мин работы<strong>выезд от 30 мин</strong></div>
+          <div>Чистка 10 мин<strong>выезд от 30 мин</strong></div>
         </li>
       </ul>
     </div>
@@ -113,7 +105,7 @@
       <form id="estimate" novalidate data-url="https://zayavka.tur-laser.ru/sayt/zayavka" aria-label="Заявка на расчёт стоимости очистки">
         <fieldset id="fields">
           <legend>Узнайте стоимость очистки</legend>
-          <p class="hint">Назовём точную цену по телефону за пару минут</p>
+          <p class="hint">Назовём цену по телефону за пару минут</p>
           <input type="text" name="site" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
 
           <div class="city-picker">
@@ -145,13 +137,13 @@
             <label>
               <svg aria-hidden="true"><use href="#note"/></svg>
               <span class="sr">Комментарий по желанию</span>
-              <input type="text" name="comment" maxlength="500" placeholder="Марка авто, где находитесь и т.д. — необязательно">
+              <input type="text" name="comment" maxlength="500" placeholder="Марка авто, где находитесь — необязательно">
             </label>
             <button type="submit" class="primary" id="send">
               Узнать стоимость <svg aria-hidden="true"><use href="#arrow"/></svg>
             </button>
           </div>
-          <p class="note">Перезвоним и подскажем по вашему случаю. <a href="policy/" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+          <p class="note">Перезвоним по вашему случаю. <a href="policy/" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
         </fieldset>
         <div role="status" aria-live="polite" id="status"></div>
         <div hidden id="received" tabindex="-1" role="status">
@@ -366,22 +358,22 @@
     </dialog>
   </section>
 
-  <!-- 4. Как мы работаем -->
+  <!-- 4. Как мы работаем (компактно и лаконично) -->
   <section class="block journey-wrap" id="process" aria-labelledby="process-title">
     <div class="frame journey">
       <h2 id="process-title">Как мы <span>работаем</span></h2>
       <ol class="route">
         <li>
           <h3>Заявка и оценка</h3>
-          <p>Оставьте телефон или отправьте фото номера в мессенджер. За пару минут оценим ситуацию и назовём точную стоимость.</p>
+          <p>Оставьте телефон или фото номера — назовём цену за пару минут.</p>
         </li>
         <li>
           <h3>Выезд к машине</h3>
-          <p>Приедем туда, где стоит автомобиль — в Санкт-Петербурге, Москве и областях: во двор, гараж или прямо к МРЭО.</p>
+          <p>Приедем во двор, гараж или к МРЭО — от 30 минут по СПб и Москве.</p>
         </li>
         <li>
           <h3>Очистка за 10 минут</h3>
-          <p>Вы стоите рядом и видите, как проявляется заводской номер. После очистки обработаем место защитным составом.</p>
+          <p>Вы рядом: луч убирает коррозию, после — наносим защитный состав.</p>
         </li>
       </ol>
       <a class="primary section-cta" href="#price">
@@ -390,7 +382,7 @@
     </div>
   </section>
 
-  <!-- 5. Отзывы с Авито -->
+  <!-- 5. 20 реальных дословных отзывов с Авито (10 СПб + 10 Москва и МО) -->
   <section class="block frame stories" id="reviews" aria-label="Отзывы с Авито" aria-roledescription="Карусель">
     <div class="story-heading">
       <h2>Отзывы <span>с Авито</span></h2>
@@ -412,34 +404,10 @@
     </div>
 
     <div class="story-list" aria-live="polite" aria-atomic="true" tabindex="0" aria-label="Листайте отзывы стрелками или свайпом">
-      <figure class="story" aria-label="1 из 6">
+      <figure class="story" aria-label="1 из 20">
         <div class="story-top">
           <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
-          <span class="story-date">20.12.2026 · Авито</span>
-        </div>
-        <blockquote>«Хочу оставить отзыв о работе этих ребят. У меня Ford Focus 2, и возникла проблема: VIN полностью скрыла коррозия, ничего не читалось. Мастера приехали быстро, очистили номер лазером — всё стало видно, теперь можно без проблем поставить автомобиль на учёт. Огромное спасибо за оперативность и профессионализм! Однозначно рекомендую»</blockquote>
-        <figcaption>
-          <div><strong>Станислав К.</strong> <span>· Москва</span></div>
-          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
-        </figcaption>
-      </figure>
-
-      <figure class="story" aria-label="2 из 6" hidden>
-        <div class="story-top">
-          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
-          <span class="story-date">24.10.2026 · Авито</span>
-        </div>
-        <blockquote>«Приехали мы в мрэо машину бу регистрировать. Инспектор не смог прочитать номер шасси, четыре буквы были в ржавчине. Два часа мы чем только пробовали отчистить… Обратились к этим ребятам, они честно по фото сказали, что 50/50 результат. Ждали мы их ровно 25 минут, ещё 5 минут и номер, как новый! Даже инспектор удивился. И да, если бы ещё час, то машина на экспертизу бы уехала. В общем спасли нас! Однозначно рекомендую!»</blockquote>
-        <figcaption>
-          <div><strong>Екатерина П.</strong> <span>· Санкт-Петербург</span></div>
-          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
-        </figcaption>
-      </figure>
-
-      <figure class="story" aria-label="3 из 6" hidden>
-        <div class="story-top">
-          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
-          <span class="story-date">22.12.2026 · Авито</span>
+          <span class="story-date">22.12.2026 · профиль «Вячеслав»</span>
         </div>
         <blockquote>«Все по делу, чётко вовремя. Привез, достал своё объемное лазерное оборудование, за 10 минут почистил до металла номер на раме, сфоткал, смазал графитом, прислал фотки»</blockquote>
         <figcaption>
@@ -448,46 +416,238 @@
         </figcaption>
       </figure>
 
-      <figure class="story" aria-label="4 из 6" hidden>
+      <figure class="story" aria-label="2 из 20" hidden>
         <div class="story-top">
           <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
-          <span class="story-date">24.11.2026 · Авито</span>
+          <span class="story-date">20.12.2026 · профиль «Дмитрий»</span>
         </div>
-        <blockquote>«Почистили номер двигателя, осмотр в ГИБДД прошёл, спасибо большое»</blockquote>
+        <blockquote>«Хочу оставить отзыв о работе этих ребят. У меня Ford Focus 2, и возникла проблема: VIN полностью скрыла коррозия, ничего не читалось. Мастера приехали быстро, очистили номер лазером — всё стало видно, теперь можно без проблем поставить автомобиль на учёт. Огромное спасибо за оперативность и профессионализм! Однозначно рекомендую 👍»</blockquote>
         <figcaption>
-          <div><strong>Karim</strong> <span>· Москва</span></div>
+          <div><strong>Станислав К.</strong> <span>· Москва и МО</span></div>
           <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
         </figcaption>
       </figure>
 
-      <figure class="story" aria-label="5 из 6" hidden>
+      <figure class="story" aria-label="3 из 20" hidden>
         <div class="story-top">
           <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
-          <span class="story-date">19.11.2026 · Авито</span>
+          <span class="story-date">22.11.2026 · профиль «Вячеслав»</span>
         </div>
-        <blockquote>«При постановке на учет возникли сложности с чтением номера двигателя. Позвонил ребятам не отъезжая от МРЕО — приехал Никита через час и долез в труднодоступное место, отчистив номер мотора от ржави и окислов так, как он с завода не был чистым. Спасибо за то, что есть такие ребята!»</blockquote>
-        <figcaption>
-          <div><strong>Вадим К.</strong> <span>· Видное, МО</span></div>
-          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
-        </figcaption>
-      </figure>
-
-      <figure class="story" aria-label="6 из 6" hidden>
-        <div class="story-top">
-          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
-          <span class="story-date">22.11.2026 · Авито</span>
-        </div>
-        <blockquote>«Остался доволен, мастер приехал поздно вечером, как и договаривались. Не взирая на дождь и трудный доступ к ДВС удалось очистить номер двигателя на 80 процентов до читабельного состояния. На учёт встал — чему я рад. Очень рекомендую!»</blockquote>
+        <blockquote>«Остался доволен, мастер приехал поздно вечером, как и договаривались. Не взирая на дождь и трудный доступ к ДВС удалось очистить номер двигателя на 80 процентов до читабельного состояния. На учёт встал - чему я рад. Очень рекомендую!»</blockquote>
         <figcaption>
           <div><strong>Руслан</strong> <span>· Санкт-Петербург</span></div>
           <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="4 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">24.11.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«почистили номер двигателя осмотр в ГИБДД прошёл спасибо большое»</blockquote>
+        <figcaption>
+          <div><strong>Karim</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="5 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">29.10.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Номер на двигателе был покрыт плотным слоем ржавчины, при попытке почистить самому боялся стереть цифры. Обратился к специалистам — и не пожалел. Очистили поверхность профессионально, сохранив заводскую маркировку полностью и законсервировали.Видно, что у мастера большой опыт именно с такими задачами. Результат превзошёл ожидания, номер читается идеально. Спасибо!»</blockquote>
+        <figcaption>
+          <div><strong>Виктор</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="6 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">06.11.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Отлично очистили номер рамы на Кайроне, чем очень меня выручили. Работают оперативно. Всем рекомендую!»</blockquote>
+        <figcaption>
+          <div><strong>Виталий</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="7 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">02.11.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Приехали, почистили Vin номер на раме полуприцепа, законсервировали грунтом. Все нормально! Рекомендую»</blockquote>
+        <figcaption>
+          <div><strong>Сергей</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="8 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">05.11.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Работа была выполнена отлично, мастер очень понятно все объяснил по этапам работы и законсервировал вин, так что теперь видно весь вин-номер и можно не переживать! Очень быстро договорились о встрече и в этот же день провели процедуру. Работа в общей сложности заняла минут 15, однозначно советуем данную процедуру, если возникают какие-то проблемы. Мастеров также очень советуем, очень отзывчивые ребята, которые понятно все объясняют!»</blockquote>
+        <figcaption>
+          <div><strong>Ольга</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="9 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">22.10.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Вячеслав приехал вовремя(очень важно было успеть), сделал все на отлично, машинка на учете, вин сияет»</blockquote>
+        <figcaption>
+          <div><strong>Виталий</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="10 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">19.11.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Если вам когда то понадобится помошь с чисткой лазером  эти ребята<br>Из штанов вылезут но услугу окажут<br>Как договаривались<br>Ситуация след<br>При постановке на учет возникли сложности с<br>Чтением номера двигателя<br>Позвонил ребятам не отьезжая от МРЕО<br>приехал никита через час  и долез в трудно доступное место отчистив номер мотора  от ржави и окислов так как он с завода не был чистым<br>Спасибо за то что есть такие ребята, удачи вам, буду всем кому нужна помощь с чисткой лазером  рекомендовать»</blockquote>
+        <figcaption>
+          <div><strong>Вадим К.</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="11 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">25.10.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Требовалась очистка вин номера  на автомобиле Рено Логан !!! Болезнь этих моделей!!!<br>Последние цифры номера просто сгнили 🤦‍♂️<br>Договорились о месте и времени.<br>Мастер приехал вовремя предварительно позвонил для уточнения !<br>Сделал все быстро, качественно , аккуратно при соблюдении мер безопасности!!!<br>Номер удалось спасти 😁<br>После чистки  обработал вин номер защитным  составом для консервации и предотвращения дальнейшей коррозии..<br>Однозначно Рекомендую!💯<br>Спасибо за проделанную работу🤝»</blockquote>
+        <figcaption>
+          <div><strong>Александр</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="12 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">02.12.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Всем доброго времени суток всё отлично приехал в этот же день работа заняла минут 10 всё получилось вин номер очистил всё читается спасибо большое.»</blockquote>
+        <figcaption>
+          <div><strong>Сергей</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="13 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">21.10.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Большое спасибо, работа выполнена качественно, быстро приехали и почистили номер двигателя, работают грамотные профессионалы.»</blockquote>
+        <figcaption>
+          <div><strong>Илхом</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="14 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">30.10.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Приятное общение по делу, конструктивность и гибкость в подборке времени по оказанию услуги, приятно удивили.<br>Нужно было просто выйти из дома, надеть очки и удивиться тому что видел только в видосиках.<br>Рекомендую»</blockquote>
+        <figcaption>
+          <div><strong>Денис В.</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="15 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">06.12.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Позвонил договорились через полчаса подъехали всё почистили очень доволен быстро оперативно не надо никуда вести машину сами приезжают зачищают обрабатывают кому надо всем советую хорошие ребята.»</blockquote>
+        <figcaption>
+          <div><strong>Александр</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="16 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">14.11.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Услуга оказана. Сделали все качественно. Приехали как договаривались в удобное мне время. Всем советую»</blockquote>
+        <figcaption>
+          <div><strong>Валерий</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="17 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">18.11.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Созвонились, договорились о встрече, 10-15 минут и всё готово, рекомендую, быстро и качественно»</blockquote>
+        <figcaption>
+          <div><strong>Михаил</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="18 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">07.11.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Очень доволен<br>Меня ещё и подождали час<br>Все оперативно<br>Советую!»</blockquote>
+        <figcaption>
+          <div><strong>Андрей</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="19 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">16.10.2026 · профиль «Вячеслав»</span>
+        </div>
+        <blockquote>«Вячеслав профи. Оперативно приехал на точку, все показал и рассказал, почистил. Избавил от головной боли с моим авто, всем рекомендую 🤝»</blockquote>
+        <figcaption>
+          <div><strong>Дмитрий</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="20 из 20" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">27.10.2026 · профиль «Дмитрий»</span>
+        </div>
+        <blockquote>«Спасибо за помощь. Все сделали быстро и професионально.👍 Всех благ тебе Вячеслав🤝.»</blockquote>
+        <figcaption>
+          <div><strong>Сергей</strong> <span>· Москва и МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
         </figcaption>
       </figure>
     </div>
 
     <div class="slider-controls story-controls">
       <button type="button" id="story-prev" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      <span class="slider-count" id="story-count">01 / 06</span>
+      <span class="slider-count" id="story-count">01 / 20</span>
       <button type="button" id="story-next" aria-label="Следующий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     </div>
   </section>
@@ -534,7 +694,7 @@
       <h2 id="contacts-title">Обсудим <span>ваш случай</span></h2>
       <div class="offices">
         <div>
-          <h3>Санкт-Петербург, Москва и области · ежедневно 9:00–21:00</h3>
+          <h3>Санкт-Петербург, Москва и области · 9:00–21:00</h3>
           <a class="tel-big" href="tel:+79933345877" data-goal="call_click">+7 993 334-58-77</a>
         </div>
         <div class="actions">
@@ -550,7 +710,7 @@
 <footer class="frame bottom">
   <span>© TUR-LASER · 2026</span>
   <a href="#price">Узнать стоимость ↑</a>
-  <a href="auto/">TUR-AUTO · Выкуп авто ↗</a>
+  <a href="./auto/">TUR-AUTO · Выкуп авто ↗</a>
   <a href="policy/" target="_blank" rel="noopener">Политика конфиденциальности</a>
 </footer>
 
