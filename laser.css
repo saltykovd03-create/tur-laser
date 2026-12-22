@@ -475,6 +475,9 @@ details p{padding:0 10px 20px 0;font-size:17.5px;line-height:1.5;color:var(--lig
   nav a{padding:12px 0;border-top:1px solid var(--l10);font-size:18px}
 }
 @media(max-width:980px){
+  .offer{text-align:center}
+  .offer h1{text-wrap:balance;margin-inline:auto}
+  .hero-sub{margin-inline:auto}
   .questions,.stories{grid-template-columns:1fr;gap:20px}
   .story-list{grid-row:auto;grid-column:auto}
   .story-controls{justify-content:center;margin-top:4px}
@@ -508,8 +511,8 @@ details p{padding:0 10px 20px 0;font-size:17.5px;line-height:1.5;color:var(--lig
   .dir-swap{width:22px;height:22px}
   .dir-swap svg{width:12px;height:12px}
 
-  .bar-inner{height:var(--hdr);min-height:var(--hdr);display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding-bottom:4px}
-  .bar-tel{margin-left:0;font-size:14.5px;min-height:40px}
+  .bar-inner{height:var(--hdr);min-height:var(--hdr);display:flex;align-items:flex-end;justify-content:flex-end;gap:14px;padding-bottom:4px}
+  .bar-tel{margin-left:auto;font-size:14.5px;min-height:40px}
   .bar-tel svg{width:15px;height:15px}
   .bar .menu{margin-right:-8px;height:40px}
 
