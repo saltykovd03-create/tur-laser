@@ -1,244 +1,563 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TUR-LASER — лазерная очистка VIN в Санкт-Петербурге и Москве</title>
-<meta name="description" content="Очищаем VIN, номера рамы и двигателя от ржавчины лазером: без следов на металле и без экспертизы. Выезд по Санкт-Петербургу и Москве за 30 минут, 10 минут работы. Петербург и Ленобласть — 4 800 ₽, Москва и Подмосковье — 5 700 ₽ за номер.">
-<meta name="theme-color" content="#061226">
-<meta property="og:title" content="TUR-LASER — лазерная очистка VIN">
-<meta property="og:description" content="Ржавый VIN? Очистим лазером — без следов и экспертизы. Выезд по Петербургу и Москве. СПб — 4 800 ₽, Москва — 5 700 ₽ за номер.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23061226'/%3E%3Crect x='6' y='14.5' width='14' height='3' rx='1.5' fill='%2377CFF8'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/days-one-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/sofia-sans-semi-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/orbitron-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/vinlab-base.jpg" as="image">
-<link rel="preload" href="img/vinlab-rust.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=21">
-<noscript><style>.mbar--early{opacity:1;transform:none;pointer-events:auto}.vinlab__hint,.vinlab__meter,.ba__nav{display:none}</style></noscript>
-<!-- Счётчик аналитики ставим в день релиза (см. README): Яндекс.Метрика сюда, window.YM_ID = номер счётчика -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="canonical" href="https://tur-laser.ru/">
+  <title>TUR-LASER — лазерная очистка VIN в Санкт-Петербурге и Москве</title>
+  <meta name="description" content="Очистим VIN на кузове, номера рамы и двигателя импульсным лазером без следов на металле и без экспертизы. Выезд по Санкт-Петербургу, Москве и областям от 30 минут, 10 минут работы.">
+  <meta name="theme-color" content="#071120">
+  <meta property="og:title" content="TUR-LASER — лазерная очистка VIN в Санкт-Петербурге и Москве">
+  <meta property="og:description" content="Ржавый VIN? Очистим импульсным лазером — без следов на металле и без экспертизы. Выезд по Санкт-Петербургу, Москве и областям.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tur-laser.ru/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23071120'/%3E%3Crect x='6' y='14.5' width='14' height='3' rx='1.5' fill='%237dd3fc'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/montserrat-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sofia-sans-semi-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero-laser-poster.jpg" as="image">
+  <link rel="stylesheet" href="laser.css?v=1">
+  <script defer src="script.js?v=7"></script>
+  <!-- Счётчик аналитики: Яндекс.Метрика сюда, window.YM_ID = номер счётчика -->
 </head>
-<body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-max" viewBox="0 0 100 104"><path fill-rule="evenodd" d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z"/></symbol></svg>
-<a class="skip" href="#kontakty-forma">К заявке</a>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M5 9h14m-4-4 4 4-4 4M19 15H5m4-4-4 4 4 4"/></symbol>
+  <symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.98 3.75c.33-1.42-.95-1.53-2.03-1.1L2.79 9.38c-1.17.46-1.16 1.17-.22 1.47l4.42 1.38L17.23 5.8c.47-.28.92-.13.56.2l-8.3 7.5-.33 4.65c.48 0 .69-.21.96-.47l2.17-2.11 4.51 3.33c.83.46 1.42.23 1.63-.77Z"/></symbol>
+  <symbol id="max" viewBox="0 0 100 104"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M50.76.26C78.29.26 99.89 22.6 99.89 50.15c0 27.55-22.28 49.34-48.87 49.34-9.43 0-14.01-1.33-21.37-6.54-.51-.36-1.2-.27-1.63.19-5.66 6.04-20.17 10.29-20.83 2.04C7.19 80.79 0 71.45 0 49.88 0 21.55 23.22.26 50.76.26Zm.77 24.55c-13.07-.69-23.27 8.39-25.52 22.57-1.86 11.75 1.44 26.07 4.27 26.79 1.2.31 4.08-1.9 6.18-3.88.39-.37.99-.43 1.45-.15 3.27 2 6.97 3.5 11.05 3.71 13.41.7 25.3-9.8 26-23.21.7-13.41-10.02-25.14-23.43-25.83Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M8 3H4Q1 3 3 9q3 9 12 12 6 2 6-1v-4l-5-2-2 2q-4-2-6-6l2-2Z"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.2 1.2 0 0 0 1.04 1.8h16.32A1.2 1.2 0 0 0 21.2 19L12 3Z"/><path d="M12 9.5v4.5M12 17.2h.01"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.3L9.8 22 19.5 10.6h-6.4L13 2Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.6v6c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10v-6L12 2.5Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8v5.6l3.8 2.2"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></symbol>
+</svg>
 
-<!-- Шапка -->
-<header class="hdr"><div class="wrap">
-  <div class="directions" role="group" aria-label="Направление работы">
-    <a class="laser-link" href="#hero" aria-current="page" aria-label="TUR-LASER — очистка VIN"><img src="img/logo.png" width="2051" height="622" alt="TUR-LASER"></a>
-    <a class="buy-link" href="auto/" aria-label="TUR-AUTO — выкуп авто"><span>TUR<img src="vykup/auto.svg" width="66" height="30" alt="">AUTO</span></a>
+<a class="skip" href="#price">К заявке</a>
+
+<header class="bar">
+  <div class="frame bar-inner">
+    <div class="directions" role="group" aria-label="Переключатель направлений TUR-LASER и TUR-AUTO">
+      <a class="laser-link" href="#top" aria-current="page" aria-label="TUR-LASER — очистка VIN">
+        <img src="img/logo.png" width="2051" height="622" alt="TUR-LASER">
+      </a>
+      <span class="dir-swap" aria-hidden="true" title="Переключить направление">
+        <svg viewBox="0 0 24 24"><use href="#swap"/></svg>
+      </span>
+      <a class="buy-link" href="auto/" aria-label="TUR-AUTO — выкуп авто">
+        <span>TUR<img src="vykup/auto.svg" width="66" height="30" alt="">AUTO</span>
+      </a>
+    </div>
+    <nav id="links" aria-label="Разделы сайта">
+      <a href="#price">Стоимость</a>
+      <a href="#why">Преимущества</a>
+      <a href="#cases">До и после</a>
+      <a href="#process">Как работаем</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="region">
+      <button id="city-button" type="button" aria-controls="cities" aria-expanded="false">
+        <span data-region>Санкт-Петербург</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+      <a data-phone href="tel:+79933345877" data-goal="call_click"><span>Ежедневно 9–21</span> +7 993 334-58-77</a>
+      <div id="cities" hidden>
+        <button type="button" data-option="spb" aria-pressed="true">Санкт-Петербург</button>
+        <button type="button" data-option="msk" aria-pressed="false">Москва</button>
+      </div>
+    </div>
+    <button class="menu" type="button" aria-label="Меню" aria-controls="links" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </div>
-  <a class="hdr__tel" href="tel:+79933345877" data-goal="call_click"><small>Санкт-Петербург и Москва</small> +7 993 334-58-77</a>
-  <a class="btn btn--o hdr__msg" href="#kontakty">Контакты</a>
-</div></header>
+</header>
 
 <main>
-<!-- 1. Первый экран: оффер + интерактив «сотри ржавчину» -->
-<section class="hero" id="hero"><div class="wrap">
-  <div class="hero__grid">
-    <div class="hero__text">
-      <p class="crumb"><b>Лазерная очистка VIN</b> — Санкт-Петербург и&nbsp;Москва</p>
-      <h1>Ржавый VIN?<br>Очистим<br class="d"> лазером<span class="d">&nbsp;—</span><br><em>без следов<br class="d"> и&nbsp;экспертизы</em></h1>
-      <p class="lead">Чистим VIN на кузове, номера рамы и двигателя. Приезжаем туда, где стоит машина, — в Петербурге, Москве и областях.</p>
+  <!-- 1. Hero: видео процесса + 4 плашки + короткая форма -->
+  <section class="frame cover" id="hero" aria-labelledby="headline">
+    <div class="offer">
+      <p class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span id="place">Санкт-Петербург и Москва</span></p>
+      <h1 id="headline">Очистим VIN лазером<br><span>без экспертизы</span></h1>
     </div>
-    <div class="hero__art">
-      <div class="vinlab" id="vinlab" role="group" aria-label="Лазер снимает ржавчину — проявляется номер" data-base="img/vinlab-base.jpg" data-rust="img/vinlab-rust.jpg"><canvas aria-hidden="true"></canvas>
-        <span class="chip vinlab__meter">Очищено <b>0%</b></span>
-        <span class="vinlab__hint">Проведите мышкой по ржавчине</span>
-        <div class="vinlab__done" role="status"><b>Номер читается</b><a href="https://t.me/tur_laser" target="_blank" rel="noopener" data-goal="cta_vinlab">Оценить свой <svg class="arw" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-        <button class="vinlab__reset" type="button" hidden>Заново</button>
-      </div>
-    </div>
-  <ul class="facts">
-      <li><b>10&nbsp;<i>мин</i></b>работы</li>
-      <li><b>30&nbsp;<i>мин</i></b>до приезда</li>
-      <li><b>9&nbsp;<i>из</i>&nbsp;10</b>номеров читаются</li>
-    </ul>
-  </div>
-</div></section>
 
-<!-- 2. Процесс: видео с выезда + четыре шага -->
-<section class="sec proc" id="process" aria-labelledby="h-proc"><div class="wrap proc__grid">
-  <figure class="media proc__video rv">
-    <video class="showreel__video" muted autoplay loop playsinline preload="metadata" poster="video/process-poster.jpg" width="464" height="848" aria-label="Очистка VIN лазером, запись с выезда, без звука"><source src="video/process.mp4" type="video/mp4"></video>
-    <span class="chip">Запись с выезда · <b>0:18</b></span>
-  </figure>
-  <div>
-    <span class="kicker"><b>01</b> — Процесс</span>
-    <h2 class="h2 rv" id="h-proc">От&nbsp;фото до&nbsp;номера</h2>
-    <p class="tag">Луч снимает только ржавчину. Царапин, как после наждачки, не остаётся.</p>
-    <ol class="steps">
-      <li class="step"><span class="step__n">ШАГ 01</span><h3>Фото в мессенджер</h3><p>Пришлите снимок номера в Telegram или MAX. Оценим бесплатно и скажем, проявится ли он.</p></li>
-      <li class="step"><span class="step__n">ШАГ 02</span><h3>Выезд за 30 минут</h3><p>По Петербургу, Москве и областям: во двор, на парковку, в гараж или к площадке осмотра.</p></li>
-      <li class="step"><span class="step__n">ШАГ 03</span><h3>10 минут работы</h3><p>Вы стоите рядом и видите, как проявляется номер. Знаки не восстанавливаем и не наносим.</p></li>
-      <li class="step"><span class="step__n">ШАГ 04</span><h3>Номер читается</h3><p>Лазер не касается металла: следов нет, экспертизу не назначают.</p></li>
-    </ol>
-  </div>
-</div></section>
-
-<!-- 3. До и после: лента из семи пар -->
-<section class="sec ba" id="do-posle" aria-labelledby="h-ba"><div class="wrap">
-  <span class="kicker"><b>02</b> — Результат</span>
-  <div class="ba__head">
-    <div><h2 class="h2 rv" id="h-ba">До и после</h2><p class="tag">Семь номеров с выездов, сняты на телефон.</p></div>
-    <div class="ba__nav"><span class="ba__count"><b>01</b> / 07</span><button type="button" data-dir="-1" aria-label="Предыдущая работа" disabled><svg class="arw arw--l" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" data-dir="1" aria-label="Следующая работа"><svg class="arw" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-  </div>
-  <div class="track rv" tabindex="0" role="region" aria-label="Работы до и после, листаются вбок">
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-1-before.jpg" width="800" height="600" alt="До очистки: рама грузовика, ржавая корка над заводской табличкой"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-1-after.jpg" width="800" height="600" alt="После очистки: рама грузовика, номер читается"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;01</b><span class="cap">Рама грузовика</span><span class="note">Ржавая корка над заводской табличкой</span></figcaption>
-    </figure>
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-5-before.jpg" width="800" height="600" alt="До очистки: лонжерон с отверстиями, знаки едва проступали сквозь ржавчину" loading="lazy"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-5-after.jpg" width="800" height="600" alt="После очистки: лонжерон с отверстиями, номер читается" loading="lazy"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;02</b><span class="cap">Лонжерон с отверстиями</span><span class="note">Знаки едва проступали сквозь ржавчину</span></figcaption>
-    </figure>
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-6-before.jpg" width="800" height="600" alt="До очистки: рама, номер под заводской жёлтой краской" loading="lazy"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-6-after.jpg" width="800" height="600" alt="После очистки: рама, номер читается" loading="lazy"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;03</b><span class="cap">Рама</span><span class="note">Номер под заводской жёлтой краской</span></figcaption>
-    </figure>
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-4-before.jpg" width="800" height="600" alt="До очистки: арка колеса, чёрное пятно вместо знаков" loading="lazy"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-4-after.jpg" width="800" height="600" alt="После очистки: арка колеса, номер читается" loading="lazy"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;04</b><span class="cap">Арка колеса</span><span class="note">Чёрное пятно вместо знаков</span></figcaption>
-    </figure>
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-2-before.jpg" width="800" height="600" alt="До очистки: пол у сиденья, табличка в проёме под ковром" loading="lazy"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-2-after.jpg" width="800" height="600" alt="После очистки: пол у сиденья, номер читается" loading="lazy"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;05</b><span class="cap">Пол у сиденья</span><span class="note">Табличка в проёме под ковром</span></figcaption>
-    </figure>
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-3-before.jpg" width="800" height="600" alt="До очистки: пол салона, до очистки номер не разглядеть" loading="lazy"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-3-after.jpg" width="800" height="600" alt="После очистки: пол салона, номер читается" loading="lazy"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;06</b><span class="cap">Пол салона</span><span class="note">До очистки номер не разглядеть</span></figcaption>
-    </figure>
-    <figure class="pair">
-      <div class="pair__shots">
-        <div class="ph"><img src="img/ba/ba-7-before.jpg" width="800" height="600" alt="До очистки: кузов, табличка под герметиком" loading="lazy"><span>До</span></div>
-        <i class="seam" aria-hidden="true"></i>
-        <div class="ph ph--after"><img src="img/ba/ba-7-after.jpg" width="800" height="600" alt="После очистки: кузов, номер читается" loading="lazy"><span>После</span></div>
-      </div>
-      <figcaption><b>№&nbsp;07</b><span class="cap">Кузов</span><span class="note">Табличка под герметиком</span></figcaption>
-    </figure>
-  </div>
-  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-</div></section>
-
-<!-- 4. Цена и контакты -->
-<section class="sec final" id="kontakty" aria-labelledby="h-kontakty"><div class="wrap">
-  <span class="kicker"><b>03</b> — Цена и контакты</span>
-  <h2 class="h2 rv" id="h-kontakty">Цена <span>и контакты</span></h2>
-  <p class="lead">Фото номера в мессенджер или звонок — скажем цену и время.</p>
-  <div class="final__grid final__grid--goroda">
-    <div class="city city--spb">
-      <div class="city__head"><span class="cap">Санкт-Петербург</span><span class="city__obl">Петербург и Ленобласть</span></div>
-      <p class="price__sum">4&#8239;800&nbsp;<i>₽</i></p>
-      <p class="price__what">за один номер</p>
-      <a class="contact__tel" href="tel:+79933345877" data-goal="call_click">+7 993 334-58-77</a>
-      <div class="contact__btns"><a class="btn btn--w" href="tel:+79933345877" data-goal="call_click">Позвонить</a><a class="ibtn" href="https://t.me/tur_laser" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram" data-goal="tg_click"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="ibtn" href="https://max.ru/u/f9LHodD0cOK77VLKhk5OiicmmTBC7vPkKhnWb3ec-mufSD2prbO5o3B2FFY" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX" data-goal="max_click"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div>
-      <dl class="contact__meta">
-        <div><dt>Режим</dt><dd>Ежедневно с 9:00 до 21:00</dd></div>
-        <div><dt>Выезд</dt><dd>Петербург и Ленобласть, обычно за 30 минут</dd></div>
-              </dl>
+    <div class="scene" aria-label="Видео работы импульсного лазера по коррозии на номере VIN">
+      <video class="scene__video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="img/hero-laser-poster.jpg" width="464" height="848">
+        <source src="video/process.mp4" type="video/mp4">
+      </video>
+      <ul class="perks" aria-label="Ключевые преимущества лазерной очистки">
+        <li class="perk--warn">
+          <svg aria-hidden="true"><use href="#warn"/></svg>
+          <div>Не используйте щётки<strong>царапины → экспертиза</strong></div>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          <div>Импульсный лазер<strong>лучшее решение</strong></div>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#shield"/></svg>
+          <div>1 000+ машин<strong>спасены от экспертизы</strong></div>
+        </li>
+        <li>
+          <svg aria-hidden="true"><use href="#clock"/></svg>
+          <div>10 мин работы<strong>выезд от 30 мин</strong></div>
+        </li>
+      </ul>
     </div>
-    <div class="city city--msk">
-      <div class="city__head"><span class="cap">Москва</span><span class="city__obl">Москва и Подмосковье</span></div>
-      <p class="price__sum">5&#8239;700&nbsp;<i>₽</i></p>
-      <p class="price__what">за один номер</p>
-      <a class="contact__tel" href="tel:+79933345877" data-goal="call_click">+7 993 334-58-77</a>
-      <div class="contact__btns"><a class="btn btn--w" href="tel:+79933345877" data-goal="call_click">Позвонить</a><a class="ibtn" href="https://t.me/tur_laser" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram" data-goal="tg_click"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="ibtn" href="https://max.ru/u/f9LHodD0cOK77VLKhk5OiicmmTBC7vPkKhnWb3ec-mufSD2prbO5o3B2FFY" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX" data-goal="max_click"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div>
-      <dl class="contact__meta">
-        <div><dt>Режим</dt><dd>Ежедневно с 9:00 до 21:00</dd></div>
-        <div><dt>Выезд</dt><dd>Москва и Подмосковье, обычно за 30 минут</dd></div>
-      </dl>
-    </div>
-  </div>
-  <ul class="price__usloviya"><li>Цена не зависит от машины и глубины ржавчины</li><li>Консультация и оценка по фото бесплатно</li><li>Фото результата остаётся у вас</li></ul>
-</div></section>
 
-<!-- 5. Не только VIN -->
-<section class="sec more" id="ne-tolko-vin" aria-labelledby="h-more"><div class="wrap">
-  <span class="kicker"><b>04</b> — Не только VIN</span>
-  <h2 class="h2 rv" id="h-more">Чистим металл и&nbsp;камень</h2>
-  <p class="tag">Тот же лазер снимает ржавчину, старую краску и въевшуюся грязь, не задевая основу. Приезжаем с тем же оборудованием, цену считаем по фото.</p>
-  <ul class="more__list">
-    <li><b>Кузов и рама</b>Перед сваркой, покраской или антикором</li>
-    <li><b>Диски и подвеска</b>Рычаги, ступицы, тормозные детали</li>
-    <li><b>Металлоконструкции</b>Ворота, ограды, перила, фермы</li>
-    <li><b>Камень и мрамор</b>Лестницы, подоконники, фасадная плитка</li>
-  </ul>
-  <figure class="case">
-    <div class="case__shots">
-      <div class="ph"><img src="img/more/lestnica-do.jpg?v=2" width="720" height="960" alt="До очистки: мраморная лестница в парадной, въевшаяся грязь и чёрные следы на ступенях" loading="lazy"><span>До</span></div>
-      <div class="ph case__video"><video class="showreel__video" muted autoplay loop playsinline preload="metadata" poster="video/lestnica-poster.jpg" width="540" height="720" aria-label="Лазер снимает грязь со ступени мраморной лестницы, запись с выезда, без звука"><source src="video/lestnica.mp4" type="video/mp4"></video><span>Чистка · видео</span></div>
-      <div class="ph ph--after"><img src="img/more/lestnica-posle.jpg?v=2" width="720" height="960" alt="После очистки: та же лестница, ступени чистые, камень не повреждён" loading="lazy"><span>После</span></div>
-    </div>
-    <figcaption><span class="cap">Кейс · лестница</span><span class="note">Мраморная лестница в парадной: убрали въевшуюся грязь и чёрные следы со ступеней. Без абразива и химии, камень не поцарапан.</span></figcaption>
-  </figure>
-</div></section>
-<!-- 5. Контакты: слева заявка, справа номера -->
-<section class="sec kont" id="kontakty-forma" aria-labelledby="h-zayavka"><div class="wrap">
-  <span class="kicker"><b>05</b> — Контакты</span>
-  <div class="kont__grid">
-    <form class="zayavka" id="zayavka" novalidate data-url="https://zayavka.tur-laser.ru/sayt/zayavka" aria-labelledby="h-zayavka">
-      <div class="zayavka__head"><h3 class="zayavka__h" id="h-zayavka">Оставьте заявку</h3><p class="zayavka__p">Вам позвонят — нужно только написать номер, машину и адрес.</p></div>
-      <div class="zayavka__fields">
-        <div class="zayavka__city" role="radiogroup" aria-label="Город">
-          <label><input type="radio" name="city" value="spb" checked><span>Санкт-Петербург · 4&#8239;800&nbsp;₽</span></label>
-          <label><input type="radio" name="city" value="msk"><span>Москва · 5&#8239;700&nbsp;₽</span></label>
+    <div class="estimate" id="price">
+      <form id="estimate" novalidate data-url="https://zayavka.tur-laser.ru/sayt/zayavka" aria-label="Заявка на расчёт стоимости очистки">
+        <fieldset id="fields">
+          <legend>Узнайте стоимость очистки</legend>
+          <p class="hint">Назовём точную цену по телефону за пару минут</p>
+          <input type="text" name="site" class="sr" tabindex="-1" aria-hidden="true" autocomplete="off">
+
+          <div class="city-picker">
+            <span class="city-picker__label" id="city-picker-label">
+              <svg aria-hidden="true"><use href="#pin"/></svg>Выберите город
+            </span>
+            <div class="city-switch" role="radiogroup" aria-labelledby="city-picker-label">
+              <button type="button" class="city-switch__btn" data-city-choice="spb" role="radio" aria-checked="true">
+                <i></i>Санкт-Петербург
+              </button>
+              <button type="button" class="city-switch__btn" data-city-choice="msk" role="radio" aria-checked="false">
+                <i></i>Москва
+              </button>
+            </div>
+          </div>
+
+          <div class="inputs">
+            <label>
+              <svg aria-hidden="true"><use href="#phone"/></svg>
+              <span class="sr">Телефон</span>
+              <input type="tel" inputmode="tel" name="phone" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="phone-error">
+            </label>
+            <p id="phone-error" role="alert"></p>
+            <label>
+              <svg aria-hidden="true"><use href="#person"/></svg>
+              <span class="sr">Имя</span>
+              <input type="text" name="name" maxlength="80" autocomplete="given-name" placeholder="Ваше имя">
+            </label>
+            <label>
+              <svg aria-hidden="true"><use href="#note"/></svg>
+              <span class="sr">Комментарий по желанию</span>
+              <input type="text" name="comment" maxlength="500" placeholder="Марка авто, где находитесь и т.д. — необязательно">
+            </label>
+            <button type="submit" class="primary" id="send">
+              Узнать стоимость <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+          <p class="note">Перезвоним и подскажем по вашему случаю. <a href="policy/" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+        </fieldset>
+        <div role="status" aria-live="polite" id="status"></div>
+        <div hidden id="received" tabindex="-1" role="status">
+          <h2>Заявка принята</h2>
+          <p class="hint" id="received-text">Перезвоним по указанному номеру в ближайшие минуты и назовём точную стоимость очистки.</p>
+          <button class="text-link" type="button" id="again">Отправить ещё одну заявку</button>
         </div>
-        <label class="fld"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
-        <label class="fld"><span>Машина</span><input name="car" type="text" autocomplete="off" placeholder="Марка, модель, год" maxlength="80" required></label>
-        <label class="fld"><span>Адрес, куда приехать</span><input name="address" type="text" autocomplete="street-address" placeholder="Район, улица или ориентир" maxlength="200" required></label>
-        <label class="zayavka__hp" aria-hidden="true"><input name="site" type="text" tabindex="-1" autocomplete="off"></label>
-        <p class="zayavka__err" role="alert" hidden></p>
-        <button class="btn btn--w zayavka__btn" type="submit" data-goal="form_send">Отправить заявку</button>
-        <p class="zayavka__consent">Нажимая кнопку, вы соглашаетесь с <a href="policy/">политикой конфиденциальности</a>: номер нужен только для звонка по заявке.</p>
-      </div>
-      <div class="zayavka__ok" role="status" hidden><b>Заявка принята</b><p>Перезвоним с 9:00 до 21:00. Срочно — наберите сами, номер выше.</p></div>
-    </form>
-    <div class="kont__info">
-      <a class="logo" href="#hero"><img src="img/logo.png" width="2051" height="622" alt="TUR-LASER"></a>
-      <p class="kont__p">Лазерная очистка VIN, номеров рамы и двигателя. Приезжаем туда, где стоит машина. Ежедневно с 9:00 до 21:00.</p>
-      <div class="kont__city">
-        <span class="kont__name">Петербург и Москва <small>с областями</small></span>
-        <a class="kont__tel" href="tel:+79933345877" data-goal="call_click">+7 993 334-58-77</a>
-        <div class="kont__btns"><a class="btn btn--w" href="tel:+79933345877" data-goal="call_click">Позвонить</a><a class="ibtn ibtn--s" href="https://t.me/tur_laser" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram" data-goal="tg_click"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="ibtn ibtn--s" href="https://max.ru/u/f9LHodD0cOK77VLKhk5OiicmmTBC7vPkKhnWb3ec-mufSD2prbO5o3B2FFY" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX" data-goal="max_click"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div>
+      </form>
+      <div class="write-row">
+        <a class="write" href="https://t.me/tur_laser" target="_blank" rel="noopener noreferrer" data-goal="tg_click">
+          <svg aria-hidden="true"><use href="#tg"/></svg>Написать в Telegram
+        </a>
+        <a class="write write--max" href="https://max.ru/u/f9LHodD0cOK77VLKhk5OiicmmTBC7vPkKhnWb3ec-mufSD2prbO5o3B2FFY" target="_blank" rel="noopener noreferrer" data-goal="max_click">
+          <svg aria-hidden="true"><use href="#max"/></svg>Написать в MAX
+        </a>
       </div>
     </div>
-  </div>
-</div></section>
+  </section>
+
+  <!-- 2. Почему лазер, а не щётка (компактный блок) -->
+  <section class="block benefits" id="why" aria-labelledby="why-title">
+    <div class="frame">
+      <h2 id="why-title">Почему лазер, <span>а не щётка</span></h2>
+      <ul class="benefit-grid">
+        <li class="benefit-stat">
+          <h3>Без царапин</h3>
+          <p>Щётка и наждачка портят металл и приводят к экспертизе.</p>
+        </li>
+        <li class="benefit-stat">
+          <h3>10 минут</h3>
+          <p>Чистим на месте. Выезд от 30 мин — во двор или к МРЭО.</p>
+        </li>
+        <li class="benefit-stat">
+          <h3>9 из 10</h3>
+          <p>Номеров читаются после лазера. Оценим шансы по фото.</p>
+        </li>
+        <li class="benefit-card">
+          <svg aria-hidden="true"><use href="#spark"/></svg>
+          <div>
+            <h3>Лазер не трогает металл</h3>
+            <p>Испаряет только ржавчину и краску — глубина заводских знаков сохраняется.</p>
+          </div>
+        </li>
+        <li class="benefit-card">
+          <svg aria-hidden="true"><use href="#shield"/></svg>
+          <div>
+            <h3>Понятная цена заранее</h3>
+            <p>Назовём точную стоимость по телефону или фото до выезда, без доплат на месте.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Реальные работы до и после: слайдер 1 пара за раз + лайтбокс -->
+  <section class="block frame cases" id="cases" aria-labelledby="cases-title" aria-roledescription="Карусель">
+    <div class="section-head">
+      <div>
+        <h2 id="cases-title">Реальные работы <span>«до и после»</span></h2>
+        <p class="section-sub">Снято на телефон на выездах. Листайте стрелками или свайпом, нажмите — чтобы увеличить.</p>
+      </div>
+    </div>
+
+    <div class="case-stage" aria-live="polite" aria-atomic="true" tabindex="0" aria-label="Листайте работы до и после стрелками или свайпом">
+      <article class="case-card" aria-label="1 из 7">
+        <button type="button" class="case-pair" data-index="0" data-title="Рама грузовика · ржавая корка над заводской табличкой" data-before="img/ba/ba-1-before.jpg" data-after="img/ba/ba-1-after.jpg" aria-label="Открыть крупно: Рама грузовика до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-1-before.jpg" width="800" height="600" alt="До очистки: рама грузовика, ржавая корка над заводской табличкой">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-1-after.jpg" width="800" height="600" alt="После очистки: рама грузовика, номер читается">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Рама грузовика</strong>
+          <span>Ржавая корка над заводской табличкой</span>
+        </div>
+      </article>
+
+      <article class="case-card" aria-label="2 из 7" hidden>
+        <button type="button" class="case-pair" data-index="1" data-title="Лонжерон с отверстиями · знаки едва проступали сквозь ржавчину" data-before="img/ba/ba-5-before.jpg" data-after="img/ba/ba-5-after.jpg" aria-label="Открыть крупно: Лонжерон с отверстиями до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-5-before.jpg" width="800" height="600" alt="До очистки: лонжерон с отверстиями, знаки едва проступали сквозь ржавчину" loading="lazy">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-5-after.jpg" width="800" height="600" alt="После очистки: лонжерон с отверстиями, номер читается" loading="lazy">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Лонжерон с отверстиями</strong>
+          <span>Знаки едва проступали сквозь ржавчину</span>
+        </div>
+      </article>
+
+      <article class="case-card" aria-label="3 из 7" hidden>
+        <button type="button" class="case-pair" data-index="2" data-title="Рама · номер под заводской жёлтой краской" data-before="img/ba/ba-6-before.jpg" data-after="img/ba/ba-6-after.jpg" aria-label="Открыть крупно: Рама под краской до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-6-before.jpg" width="800" height="600" alt="До очистки: рама, номер под заводской жёлтой краской" loading="lazy">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-6-after.jpg" width="800" height="600" alt="После очистки: рама, номер читается" loading="lazy">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Рама под краской</strong>
+          <span>Номер под заводской жёлтой краской</span>
+        </div>
+      </article>
+
+      <article class="case-card" aria-label="4 из 7" hidden>
+        <button type="button" class="case-pair" data-index="3" data-title="Арка колеса · чёрное пятно вместо знаков" data-before="img/ba/ba-4-before.jpg" data-after="img/ba/ba-4-after.jpg" aria-label="Открыть крупно: Арка колеса до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-4-before.jpg" width="800" height="600" alt="До очистки: арка колеса, чёрное пятно вместо знаков" loading="lazy">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-4-after.jpg" width="800" height="600" alt="После очистки: арка колеса, номер читается" loading="lazy">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Арка колеса</strong>
+          <span>Чёрное пятно вместо знаков</span>
+        </div>
+      </article>
+
+      <article class="case-card" aria-label="5 из 7" hidden>
+        <button type="button" class="case-pair" data-index="4" data-title="Пол у сиденья · табличка в проёме под ковром" data-before="img/ba/ba-2-before.jpg" data-after="img/ba/ba-2-after.jpg" aria-label="Открыть крупно: Пол у сиденья до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-2-before.jpg" width="800" height="600" alt="До очистки: пол у сиденья, табличка в проёме под ковром" loading="lazy">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-2-after.jpg" width="800" height="600" alt="После очистки: пол у сиденья, номер читается" loading="lazy">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Пол у сиденья</strong>
+          <span>Табличка в проёме под ковром</span>
+        </div>
+      </article>
+
+      <article class="case-card" aria-label="6 из 7" hidden>
+        <button type="button" class="case-pair" data-index="5" data-title="Пол салона · до очистки номер не разглядеть" data-before="img/ba/ba-3-before.jpg" data-after="img/ba/ba-3-after.jpg" aria-label="Открыть крупно: Пол салона до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-3-before.jpg" width="800" height="600" alt="До очистки: пол салона, до очистки номер не разглядеть" loading="lazy">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-3-after.jpg" width="800" height="600" alt="После очистки: пол салона, номер читается" loading="lazy">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Пол салона</strong>
+          <span>До очистки номер не разглядеть</span>
+        </div>
+      </article>
+
+      <article class="case-card" aria-label="7 из 7" hidden>
+        <button type="button" class="case-pair" data-index="6" data-title="Кузов · табличка под герметиком" data-before="img/ba/ba-7-before.jpg" data-after="img/ba/ba-7-after.jpg" aria-label="Открыть крупно: Кузов под герметиком до и после">
+          <span class="case-shot">
+            <img src="img/ba/ba-7-before.jpg" width="800" height="600" alt="До очистки: кузов, табличка под герметиком" loading="lazy">
+            <em class="badge badge--before">ДО</em>
+          </span>
+          <span class="case-shot">
+            <img src="img/ba/ba-7-after.jpg" width="800" height="600" alt="После очистки: кузов, номер читается" loading="lazy">
+            <em class="badge badge--after">ПОСЛЕ</em>
+          </span>
+        </button>
+        <div class="case-meta">
+          <strong>Кузов</strong>
+          <span>Табличка под герметиком</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="slider-controls case-controls">
+      <button type="button" id="case-prev" aria-label="Предыдущая работа"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="slider-count" id="case-count">01 / 07</span>
+      <button type="button" id="case-next" aria-label="Следующая работа"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+
+    <a class="primary section-cta" href="#price">
+      Узнать стоимость <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+
+    <dialog id="case-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-shots">
+        <figure>
+          <img id="dialog-before" src="img/ba/ba-1-before.jpg" alt="До очистки">
+          <figcaption class="badge badge--before">ДО</figcaption>
+        </figure>
+        <figure>
+          <img id="dialog-after" src="img/ba/ba-1-after.jpg" alt="После очистки">
+          <figcaption class="badge badge--after">ПОСЛЕ</figcaption>
+        </figure>
+      </div>
+      <div class="strip">
+        <button type="button" id="dialog-prev" aria-label="Предыдущая работа">←</button>
+        <strong id="dialog-title"></strong>
+        <button type="button" id="dialog-next" aria-label="Следующая работа">→</button>
+      </div>
+      <button class="close" type="button" id="dialog-close" aria-label="Закрыть">×</button>
+    </dialog>
+  </section>
+
+  <!-- 4. Как мы работаем -->
+  <section class="block journey-wrap" id="process" aria-labelledby="process-title">
+    <div class="frame journey">
+      <h2 id="process-title">Как мы <span>работаем</span></h2>
+      <ol class="route">
+        <li>
+          <h3>Заявка и оценка</h3>
+          <p>Оставьте телефон или отправьте фото номера в мессенджер. За пару минут оценим ситуацию и назовём точную стоимость.</p>
+        </li>
+        <li>
+          <h3>Выезд к машине</h3>
+          <p>Приедем туда, где стоит автомобиль — в Санкт-Петербурге, Москве и областях: во двор, гараж или прямо к МРЭО.</p>
+        </li>
+        <li>
+          <h3>Очистка за 10 минут</h3>
+          <p>Вы стоите рядом и видите, как проявляется заводской номер. После очистки обработаем место защитным составом.</p>
+        </li>
+      </ol>
+      <a class="primary section-cta" href="#price">
+        Рассчитать стоимость <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Отзывы с Авито -->
+  <section class="block frame stories" id="reviews" aria-label="Отзывы с Авито" aria-roledescription="Карусель">
+    <div class="story-heading">
+      <h2>Отзывы <span>с Авито</span></h2>
+      <div class="avito-badge">
+        <div class="avito-badge__score">
+          <span class="stars stars--sm" aria-hidden="true">★★★★★</span>
+          <strong>4,9–5,0 ★</strong>
+          <span>98 отзывов на Авито</span>
+        </div>
+        <div class="avito-links">
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">
+            Профиль Дмитрий · 5,0 <svg aria-hidden="true"><use href="#ext"/></svg>
+          </a>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">
+            Профиль Вячеслав · 4,9 <svg aria-hidden="true"><use href="#ext"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-list" aria-live="polite" aria-atomic="true" tabindex="0" aria-label="Листайте отзывы стрелками или свайпом">
+      <figure class="story" aria-label="1 из 6">
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">20.12.2026 · Авито</span>
+        </div>
+        <blockquote>«Хочу оставить отзыв о работе этих ребят. У меня Ford Focus 2, и возникла проблема: VIN полностью скрыла коррозия, ничего не читалось. Мастера приехали быстро, очистили номер лазером — всё стало видно, теперь можно без проблем поставить автомобиль на учёт. Огромное спасибо за оперативность и профессионализм! Однозначно рекомендую»</blockquote>
+        <figcaption>
+          <div><strong>Станислав К.</strong> <span>· Москва</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="2 из 6" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">24.10.2026 · Авито</span>
+        </div>
+        <blockquote>«Приехали мы в мрэо машину бу регистрировать. Инспектор не смог прочитать номер шасси, четыре буквы были в ржавчине. Два часа мы чем только пробовали отчистить… Обратились к этим ребятам, они честно по фото сказали, что 50/50 результат. Ждали мы их ровно 25 минут, ещё 5 минут и номер, как новый! Даже инспектор удивился. И да, если бы ещё час, то машина на экспертизу бы уехала. В общем спасли нас! Однозначно рекомендую!»</blockquote>
+        <figcaption>
+          <div><strong>Екатерина П.</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="3 из 6" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">22.12.2026 · Авито</span>
+        </div>
+        <blockquote>«Все по делу, чётко вовремя. Привез, достал своё объемное лазерное оборудование, за 10 минут почистил до металла номер на раме, сфоткал, смазал графитом, прислал фотки»</blockquote>
+        <figcaption>
+          <div><strong>Алексей</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="4 из 6" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">24.11.2026 · Авито</span>
+        </div>
+        <blockquote>«Почистили номер двигателя, осмотр в ГИБДД прошёл, спасибо большое»</blockquote>
+        <figcaption>
+          <div><strong>Karim</strong> <span>· Москва</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="5 из 6" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">19.11.2026 · Авито</span>
+        </div>
+        <blockquote>«При постановке на учет возникли сложности с чтением номера двигателя. Позвонил ребятам не отъезжая от МРЕО — приехал Никита через час и долез в труднодоступное место, отчистив номер мотора от ржави и окислов так, как он с завода не был чистым. Спасибо за то, что есть такие ребята!»</blockquote>
+        <figcaption>
+          <div><strong>Вадим К.</strong> <span>· Видное, МО</span></div>
+          <a href="https://www.avito.ru/user/d8297aea9dde781b2abbeecd2e517d57/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+
+      <figure class="story" aria-label="6 из 6" hidden>
+        <div class="story-top">
+          <span class="stars" role="img" aria-label="5 из 5">★★★★★</span>
+          <span class="story-date">22.11.2026 · Авито</span>
+        </div>
+        <blockquote>«Остался доволен, мастер приехал поздно вечером, как и договаривались. Не взирая на дождь и трудный доступ к ДВС удалось очистить номер двигателя на 80 процентов до читабельного состояния. На учёт встал — чему я рад. Очень рекомендую!»</blockquote>
+        <figcaption>
+          <div><strong>Руслан</strong> <span>· Санкт-Петербург</span></div>
+          <a href="https://www.avito.ru/user/66f4e7d6e6957ca02a79855f19e53110/profile" target="_blank" rel="noopener noreferrer">Отзыв на Авито ↗</a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="slider-controls story-controls">
+      <button type="button" id="story-prev" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="slider-count" id="story-count">01 / 06</span>
+      <button type="button" id="story-next" aria-label="Следующий отзыв"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+
+  <!-- 6. Частые вопросы -->
+  <section class="block faq-wrap" id="faq" aria-labelledby="faq-title">
+    <div class="frame questions">
+      <div>
+        <h2 id="faq-title">Частые <span>вопросы</span></h2>
+        <p class="section-sub">Собрали ответы на главные вопросы перед выездом мастера.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>Пройдёт ли машина осмотр в ГИБДД после лазерной очистки?</summary>
+          <p>Лазер убирает только ржавчину, нагар и старую краску, не оставляя царапин и следов механического вмешательства. Заводские знаки остаются в исходном виде, поэтому у инспектора не возникает подозрений в перебивке. Итог зависит от сохранности самой заводской маркировки под коррозией — заранее оценим шансы по фото.</p>
+        </details>
+        <details>
+          <summary>Безопасен ли импульсный лазер для металла?</summary>
+          <p>Да. Импульсный луч настроен на поглощение окислами и загрязнениями: он испаряет коррозию послойно, не нагревая деталь и не снимая слой чистого металла. В отличие от щёток и наждачки, глубина заводского клейма не страдает.</p>
+        </details>
+        <details>
+          <summary>Что делать, если номер уже пробовали тереть щёткой или химией?</summary>
+          <p>Не продолжайте механическую чистку — это может окончательно стереть тонкие символы. Пришлите крупное чёткое фото площадки в мессенджер или оставьте заявку: посмотрим, что осталось от маркировки, и честно скажем, поможет ли лазер.</p>
+        </details>
+        <details>
+          <summary>От чего зависит стоимость очистки?</summary>
+          <p>Стоимость зависит от города и удалённости выезда (город или область), типа маркировки и доступности места — кузов, рама или номер двигателя, а также количества номеров. Точную цену называем сразу по телефону или по фото до выезда мастера.</p>
+        </details>
+        <details>
+          <summary>Как быстро приедет мастер и сколько длится работа?</summary>
+          <p>По Санкт-Петербургу и Москве мастер обычно выезжает от 30 минут, по областям время согласуем по адресу. Сама очистка занимает в среднем 10 минут — вы находитесь рядом и сразу видите результат.</p>
+        </details>
+        <details>
+          <summary>Какие номера и маркировки вы очищаете?</summary>
+          <p>Очищаем VIN на кузове (под капотом, в салоне, багажнике, на стойке), номера рамы и шасси у внедорожников и коммерческого транспорта, а также номера двигателя. Знаки не наносим и не перебиваем — только бережно очищаем заводскую маркировку.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Контакты -->
+  <section class="block contacts" id="contacts" aria-labelledby="contacts-title">
+    <div class="frame">
+      <h2 id="contacts-title">Обсудим <span>ваш случай</span></h2>
+      <div class="offices">
+        <div>
+          <h3>Санкт-Петербург, Москва и области · ежедневно 9:00–21:00</h3>
+          <a class="tel-big" href="tel:+79933345877" data-goal="call_click">+7 993 334-58-77</a>
+        </div>
+        <div class="actions">
+          <a class="primary" href="tel:+79933345877" data-goal="call_click"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
+          <a class="secondary" href="https://t.me/tur_laser" target="_blank" rel="noopener noreferrer" data-goal="tg_click"><svg aria-hidden="true"><use href="#tg"/></svg>Telegram</a>
+          <a class="secondary" href="https://max.ru/u/f9LHodD0cOK77VLKhk5OiicmmTBC7vPkKhnWb3ec-mufSD2prbO5o3B2FFY" target="_blank" rel="noopener noreferrer" data-goal="max_click"><svg aria-hidden="true"><use href="#max"/></svg>MAX</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<!-- Подвал -->
-<footer class="ftr"><div class="wrap">
-  <div class="ftr__bot"><span>© <span id="year">2026</span> TUR-LASER</span><span><a href="policy/">Политика конфиденциальности</a></span></div>
-</div><div class="wm" aria-hidden="true">TUR-LASER</div></footer>
+<footer class="frame bottom">
+  <span>© TUR-LASER · 2026</span>
+  <a href="#price">Узнать стоимость ↑</a>
+  <a href="auto/">TUR-AUTO · Выкуп авто ↗</a>
+  <a href="policy/" target="_blank" rel="noopener">Политика конфиденциальности</a>
+</footer>
 
-<!-- Нижняя панель телефона -->
-<div class="mbar mbar--early" id="mbar"><a class="btn btn--w" href="tel:+79933345877" data-goal="call_click">Позвонить</a><a class="ibtn" href="https://t.me/tur_laser" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram" data-goal="tg_click"><svg aria-hidden="true"><use href="#i-tg"/></svg></a><a class="ibtn" href="https://max.ru/u/f9LHodD0cOK77VLKhk5OiicmmTBC7vPkKhnWb3ec-mufSD2prbO5o3B2FFY" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX" data-goal="max_click"><svg aria-hidden="true"><use href="#i-max"/></svg></a></div>
-
-<script src="script.js?v=6"></script>
+<!-- Липкая нижняя мобильная панель -->
+<div class="mbar" id="mbar" aria-label="Быстрые действия">
+  <a class="mbar__call" href="tel:+79933345877" data-goal="call_click"><svg aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
+  <a class="mbar__cta" href="#price">Узнать цену <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
 </body>
 </html>
